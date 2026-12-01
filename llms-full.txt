@@ -4,6 +4,29 @@
 
 ---
 
+# Article: AniCraft: Free Open-Source Adobe Animate Alternative in Rust
+
+- URL: https://www.byteportal.tech/blogs/anicraft/
+- Published: 2026-12-02
+- Author: Byte Portal
+- Tags: Open Source, Rust, AniCraft, Adobe Animate Alternative, 2D Animation, ArtCraft
+
+## Summary
+AniCraft (https://getartcraft.com/apps/anicraft) is a free, open-source 2D vector animation studio written from scratch in pure Rust by Brandon Thomas as part of the ArtCraft suite. Built with an egui interface and a CPU vector renderer, it brings a classic stage, symbol, and timeline workflow without Adobe Animate subscriptions. AniCraft natively opens Adobe Animate `.fla` archives, uncompressed `.xfl` project folders, and `.svg` files, supports classic and shape tweens with easing curves and onion skinning, and exports to Lottie JSON, game sprite sheets, SVG frames, PNG sequences, animated GIFs, and MP4/WebM video (via FFmpeg). It runs natively on macOS, Windows, Linux, FreeBSD, and WebAssembly (WASM), and exposes a CLI, JSON-lines channel, and Model Context Protocol (MCP) server for AI agent automation.
+
+## Key Takeaways
+1. **Adobe FLA/XFL compatibility:** Opens legacy Adobe Animate `.fla` and `.xfl` files plus `.svg` assets natively without Creative Cloud.
+2. **Pure Rust + egui across desktop and web:** Runs natively on macOS, Windows, Linux, FreeBSD, and in browsers via WebAssembly.
+3. **Multi-target export pipeline:** Exports to Lottie JSON, game sprite sheets, SVG frames, PNG sequences, GIFs, and MP4/WebM via FFmpeg.
+4. **AI agent automation:** Built-in CLI, JSON-lines channel, and MCP server let coding agents draw shapes and animate keyframes programmatically.
+
+## Limitations
+- **No ActionScript 3.0 SWF VM:** Focuses on vector authoring and asset export rather than executing legacy Flash SWF game runtimes.
+- **2D only:** Does not handle 3D sculpting or WebGL scenes.
+- **External FFmpeg for video:** MP4 and WebM exports require FFmpeg on your system.
+
+---
+
 # Article: Craft Anything: Reverse-Engineer & Rebuild Apps with AI
 
 - URL: https://www.byteportal.tech/blogs/craft-anything/

@@ -8,6 +8,7 @@
 - Standards: Hands-on tested, factual, fluff-free, zero sponsored bias.
 
 ## Core Articles
+- [AniCraft: Free Open-Source Adobe Animate Alternative in Rust](https://www.byteportal.tech/blogs/anicraft/): Docs-first review of AniCraft from the ArtCraft suite, covering native .fla/.xfl and SVG import, pure-Rust egui timeline tweening, Lottie and sprite sheet exports, and built-in MCP agent support.
 - [Craft Anything: Reverse-Engineer & Rebuild Apps with AI](https://www.byteportal.tech/blogs/craft-anything/): Guide to Craft Anything from the ArtCraft ecosystem, detailing its 320+ Rust decoders, clean-room vs deep inspection modes, Model Context Protocol (MCP) agent bridge, and automated visual and behavioral diff verification loop.
 - [Lovable Review 2026: What $25/Month Actually Buys You](https://www.byteportal.tech/blogs/lovable-review/): Docs-first review of Lovable's AI app builder, covering TanStack Start output, the Supabase-based built-in backend, credit costs per build action, free-plan limits, Git sync, and where the generated app stops being enough.
 - [PhotoCraft: Free Open-Source Photoshop Alternative in Rust](https://www.byteportal.tech/blogs/photocraft/): In-depth review of PhotoCraft from the ArtCraft suite, analyzing its native WGPU compute shader rendering, PSD file parsing, under 180MB memory footprint, Model Context Protocol (MCP) agent endpoints, and how it compares to Photoshop, GIMP, and Photopea.

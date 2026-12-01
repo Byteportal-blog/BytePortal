@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:gd='http://schemas.google.com/g/2005'>
+  <title type='html'>Byte Portal</title>
+  <generator>Blogger</generator>
+  <updated>2026-12-01T23:49:38.000Z</updated>
+  <entry>
+    <category scheme='http://schemas.google.com/g/2005#kind' term='http://schemas.google.com/blogger/2008/kind#post'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Open Source'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Rust'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='AniCraft'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Adobe Animate Alternative'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='2D Animation'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='ArtCraft'/>
+    <id>tag:blogger.com,1999:blog-8931891139247852068.post-anicraft</id>
+    <published>2026-12-01T23:49:38.000Z</published>
+    <updated>2026-12-01T23:49:38.000Z</updated>
+    <title type='html'>AniCraft: Free Open-Source Adobe Animate Alternative in Rust</title>
+    <content type='html'><![CDATA[
+    <div style="padding: 12px 16px; background: #f4f4f5; border-left: 4px solid #18181b; margin-bottom: 24px; font-family: sans-serif;">
+      <strong>Note:</strong> This article was originally published on <a href="https://www.byteportal.tech/blogs/anicraft/" target="_blank" rel="noopener">BytePortal</a>.
+    </div>
+    
+
+        <p>You want to animate a 2D character rig, a game sprite sheet, or a crisp Lottie UI icon. Paying $22.99 every month for Adobe Animate just to move keyframes on a timeline feels like overkill. Most free alternatives either force you into pure frame-by-frame bitmap drawing or lock timeline features behind paid web tiers.</p>
+
+        <p><strong>AniCraft</strong> (<a href="https://getartcraft.com/apps/anicraft" target="_blank" rel="noopener noreferrer">getartcraft.com/apps/anicraft</a>) takes a clean-room approach. Built by Brandon Thomas as part of the <a href="https://www.byteportal.tech/blogs/artcraft-apps/">ArtCraft open-source suite</a>, AniCraft is a native 2D vector animation studio written from scratch in <strong>Rust</strong>. Based on the official documentation and GitHub repository, this docs-first review breaks down what it replaces, how it works, and where its limits sit.</p>
+
+        <div id="quick-answer" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin:24px 0; font-family:sans-serif;">
+          <p class="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <span style="display:inline-block; font-size:18px; color:#059669; margin-right:6px; vertical-align:middle;">✔</span>
+            Quick Summary (The Short Version)
+          </p>
+          <ul class="mt-3 space-y-2 font-sans text-sm text-stone-700 dark:text-stone-300">
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it is:</strong> A free, open-source 2D vector animation editor written in pure Rust with an <code>egui</code> interface and a CPU vector renderer.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it does:</strong> Opens Adobe Animate <code>.fla</code> and <code>.xfl</code> projects plus <code>.svg</code> files, supports classic and shape tweens with easing, onion skinning, reusable symbols, and exports to Lottie, sprite sheets, GIFs, and video.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>Where it stops:</strong> Zero cloud subscriptions, but video export relies on an external FFmpeg binary, and legacy Flash ActionScript runtime scripting is not the target.</span>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="my-8">
+          <img src="https://www.byteportal.tech/assets/images/2026/anicraft/anicraft-banner.jpg" alt="AniCraft 3D editorial banner showing a dark-mode 2D vector animation workstation in Rust with Bezier handles, glowing tween arcs, and a diamond-keyframe timeline"
+               width="1200" height="630" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-800">
+          <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">AniCraft brings timeline-driven 2D vector animation and tweening to a lightweight Rust binary. Image: BytePortal.</figcaption>
+        </figure>
+
+        <h2>What makes AniCraft different from drawing tools</h2>
+        <p>Many open-source animation apps, like Krita or Pencil2D, focus on frame-by-frame raster illustration. You draw twenty-four separate pictures to get one second of motion.</p>
+
+        <p>AniCraft mirrors the classic vector-stage workflow pioneered by Macromedia Flash and Adobe Animate. You draw vector shapes on a stage, group limbs or props into reusable <strong>symbols</strong>, and place keyframes on a multi-layer timeline. Between keyframes, the engine computes <strong>classic tweens</strong> (interpolating position, scale, rotation, and opacity) and <strong>shape tweens</strong> (morphing one vector path into another) using preset or custom easing curves.</p>
+
+        <p>Onion skinning overlays translucent previews of adjacent frames directly on the canvas so you can check motion arcs without scrubbing back and forth.</p>
+
+        <figure class="my-8">
+          <img src="https://www.byteportal.tech/assets/images/2026/anicraft/anicraft-architecture.png" alt="AniCraft Architecture diagram showing inputs (FLA, XFL, SVG), the pure-Rust egui engine with MCP server, and production exports (Lottie, sprite sheets, GIF, MP4)"
+               width="1200" height="640" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-800">
+          <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">AniCraft pipeline: native FLA/XFL ingestion through pure-Rust tweening to web, game, and video exports. Diagram: BytePortal.</figcaption>
+        </figure>
+
+        <h2>Opening FLA/XFL archives and exporting anywhere</h2>
+        <p>Switching animation software usually strands your older projects inside proprietary files. AniCraft removes that lock-in by natively parsing both compressed <code>.fla</code> files and uncompressed <code>.xfl</code> project folders, alongside standard <code>.svg</code> assets.</p>
+
+        <p>Once your timeline is ready, a single project exports to multiple production targets:</p>
+        <ul>
+          <li><strong>Web and mobile UI:</strong> Export lightweight <strong>Lottie JSON</strong> or individual SVG frame sequences for responsive interfaces.</li>
+          <li><strong>2D game development:</strong> Pack frames directly into game-ready <strong>sprite sheets</strong> or PNG sequences.</li>
+          <li><strong>Social and video:</strong> Render animated GIFs natively, or export MP4 and WebM clips using an external FFmpeg binary.</li>
+        </ul>
+
+        <h2>AniCraft vs Adobe Animate vs Rive vs OpenToonz</h2>
+        <p>Here is how AniCraft stacks up against the main 2D animation alternatives across licensing, runtime, and workflow:</p>
+
+        <div class="not-prose my-6 overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800 shadow-sm">
+          <table style="width:100%; border-collapse:collapse; margin:24px 0; font-family:sans-serif; font-size:14px; border:1px solid #e2e8f0;">
+            <thead>
+              <tr class="bg-stone-100 dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800">
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="p-3.5 font-semibold text-stone-900 dark:text-white">Feature</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="p-3.5 font-semibold text-orange-600 dark:text-orange-400">AniCraft</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="p-3.5 font-semibold text-stone-700 dark:text-stone-300">Adobe Animate</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="p-3.5 font-semibold text-stone-700 dark:text-stone-300">Rive</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="p-3.5 font-semibold text-stone-700 dark:text-stone-300">OpenToonz</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 dark:divide-stone-800 bg-white dark:bg-stone-950">
+              <tr>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 font-medium text-stone-900 dark:text-white">Engine / Stack</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-700 dark:text-stone-300"><strong>Pure Rust + egui</strong></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">Legacy C++ / Creative Cloud</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">Cloud Web / C++ Runtime</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">C++ / Qt</td>
+              </tr>
+              <tr class="bg-stone-50 dark:bg-stone-900/40">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 font-medium text-stone-900 dark:text-white">FLA / XFL Import</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-700 dark:text-stone-300"><strong>Native Support</strong></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">Native Master Format</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">No (SVG / Lottie)</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">No</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 font-medium text-stone-900 dark:text-white">Platforms</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-700 dark:text-stone-300">macOS, Windows, Linux, FreeBSD, WASM</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">macOS, Windows</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">Browser, macOS, Windows</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">macOS, Windows, Linux</td>
+              </tr>
+              <tr class="bg-stone-50 dark:bg-stone-900/40">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 font-medium text-stone-900 dark:text-white">AI / Automation API</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-700 dark:text-stone-300"><strong>CLI, JSON-lines &amp; MCP Server</strong></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">JSFL Scripts</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">State Machine API</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">Limited CLI</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 font-medium text-stone-900 dark:text-white">Pricing</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-700 dark:text-stone-300"><strong>Free &amp; Open Source</strong></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">$22.99/mo+</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">Free tier / Paid plans</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="p-3.5 text-stone-600 dark:text-stone-400">Free (BSD)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Built for AI agents via CLI and MCP</h2>
+        <p>Like its sister app <a href="https://www.byteportal.tech/blogs/photocraft/">PhotoCraft</a> and the <a href="https://www.byteportal.tech/blogs/craft-anything/">Craft Anything</a> engine, AniCraft is designed to work with AI coding agents. It exposes a command-line interface, a structured JSON-lines control channel, and a built-in <strong>Model Context Protocol (MCP)</strong> server.</p>
+
+        <p>Think of MCP as a standardized USB port for AI assistants. Instead of clicking every keyframe manually, an agent can create layers, draw vector geometry, and set tween easing curves through tool calls. You can build AniCraft from source with Cargo or launch it via the ArtCraft Launcher:</p>
+
+        <pre><code class="language-bash"># Clone and run AniCraft from source
+git clone https://github.com/storytold/anicraft.git
+cd anicraft
+cargo run --release</code></pre>
+
+        <p>Because it compiles to WebAssembly (WASM) alongside native macOS, Windows, Linux, and FreeBSD binaries, you can also test the workspace directly in a browser without installing Creative Cloud.</p>
+
+        <h2>What AniCraft is not</h2>
+        <p>Every young open-source tool has clear boundaries, and AniCraft is no exception:</p>
+        <ul>
+          <li><strong>Not a Flash ActionScript VM:</strong> If you need to compile or execute legacy interactive Flash SWF games packed with ActionScript 3.0 code, AniCraft focuses on vector authoring and asset export rather than running old SWF runtimes.</li>
+          <li><strong>Not a 3D sculpting suite:</strong> AniCraft handles 2D vector stages and timelines. For interactive 3D web scenes, look at tools like <a href="https://www.byteportal.tech/blogs/spline-ai/">Spline AI</a> or Blender.</li>
+          <li><strong>FFmpeg needed for video:</strong> GIF, Lottie, SVG, and PNG exports work out of the box, while MP4 and WebM video rendering hooks into an external FFmpeg installation.</li>
+        </ul>
+
+        <h2>The takeaway</h2>
+        <p>AniCraft gives illustrators, indie game devs, and frontend engineers a fast, subscription-free way to build keyframed 2D vector motion and migrate old <code>.fla</code> assets into modern Lottie or sprite workflows. Clone <a href="https://github.com/storytold/anicraft" target="_blank" rel="noopener noreferrer">storytold/anicraft on GitHub</a> or grab the standalone installer from <a href="https://getartcraft.com/apps/anicraft" target="_blank" rel="noopener noreferrer">getartcraft.com/apps/anicraft</a> to test it on your next UI animation.</p>
+      ]]></content>
+    <author>
+      <name>Byte Portal</name>
+    </author>
+  </entry>
+</feed>

@@ -14,6 +14,21 @@
       "permanent": false
     },
     {
+      "source": "/anicraft",
+      "destination": "/blogs/anicraft/",
+      "statusCode": 301
+    },
+    {
+      "source": "/anicraft/",
+      "destination": "/blogs/anicraft/",
+      "statusCode": 301
+    },
+    {
+      "source": "/anicraft/:path+",
+      "destination": "/blogs/anicraft/:path+",
+      "statusCode": 301
+    },
+    {
       "source": "/craft-anything",
       "destination": "/blogs/craft-anything/",
       "statusCode": 301
