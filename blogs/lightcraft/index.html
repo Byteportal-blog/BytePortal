@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+
+  <!-- Google Tag Manager (Non-blocking) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    function initGTM() {
+      if (window._gtmLoaded) return;
+      window._gtmLoaded = true;
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5Q72V9MT';
+      document.head.appendChild(s);
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(initGTM, 1500);
+    } else {
+      window.addEventListener('load', function() { setTimeout(initGTM, 1500); });
+      ['scroll', 'keydown', 'pointerdown', 'touchstart'].forEach(function(e) {
+        window.addEventListener(e, initGTM, { once: true, passive: true });
+      });
+    }
+  </script>
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-8940675546180095">
+
+  <!-- Robots -->
+  <meta name="robots" content="index, follow">
+
+  <!-- SEO: Search Intent Focused Title (50-60 chars) -->
+  <title>LightCraft: Free Open-Source Lightroom Alternative in Rust</title>
+
+  <!-- Meta Description (140-160 chars) -->
+  <meta name="description" content="Ditch Adobe's Photography Plan with LightCraft, an open-source Lightroom alternative in Rust. Edit CR3, ARW, NEF, and RAF RAW photos locally with GPU speed.">
+  <meta name="author" content="Byte Portal">
+  <link rel="canonical" href="https://www.byteportal.tech/blogs/lightcraft/">
+  <link rel="alternate" type="application/rss+xml" title="byteportal.tech" href="/feed.xml">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LightCraft: Free Open-Source Lightroom Alternative in Rust">
+  <meta property="og:description" content="Ditch Adobe's Photography Plan with LightCraft, an open-source Lightroom alternative in Rust. Edit CR3, ARW, NEF, and RAF RAW photos locally with GPU speed.">
+  <meta property="og:url" content="https://www.byteportal.tech/blogs/lightcraft/">
+  <meta property="og:site_name" content="Byte Portal">
+  <meta property="og:image" content="https://www.byteportal.tech/assets/images/2026/lightcraft/lightcraft-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LightCraft 3D editorial banner showing a dark-mode RAW photo grading workstation in Rust with RGB tone curves, histogram waveforms, and color wheels">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta property="article:tag" content="Open Source">
+  <meta property="article:tag" content="Rust">
+  <meta property="article:tag" content="LightCraft">
+  <meta property="article:tag" content="Lightroom Alternative">
+  <meta property="article:tag" content="RAW Photo Editor">
+  <meta property="article:tag" content="ArtCraft">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LightCraft: Free Open-Source Lightroom Alternative in Rust">
+  <meta name="twitter:description" content="Ditch Adobe's Photography Plan with LightCraft, an open-source Lightroom alternative in Rust. Edit CR3, ARW, NEF, and RAF RAW photos locally with GPU speed.">
+  <meta name="twitter:image" content="https://www.byteportal.tech/assets/images/2026/lightcraft/lightcraft-banner.jpg">
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://www.byteportal.tech/blogs/lightcraft/#article",
+        "url": "https://www.byteportal.tech/blogs/lightcraft/",
+        "headline": "LightCraft: Free Open-Source Lightroom Alternative in Rust",
+        "description": "Ditch Adobe's Photography Plan with LightCraft, an open-source Lightroom alternative in Rust. Edit CR3, ARW, NEF, and RAF RAW photos locally with GPU speed.",
+        "keywords": ["Open Source", "Rust", "LightCraft", "Lightroom Alternative", "RAW Photo Editor", "ArtCraft", "WGPU", "Photography"],
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["#quick-answer", "h1"]
+        },
+        "image": "https://www.byteportal.tech/assets/images/2026/lightcraft/lightcraft-banner.jpg",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-02",
+        "author": {
+          "@type": "Person",
+          "name": "Byte Portal",
+          "url": "https://www.byteportal.tech/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Byte Portal",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.byteportal.tech/assets/Byte-Portal-Logo.svg"
+          }
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://www.byteportal.tech/blogs/lightcraft/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which camera RAW formats does LightCraft support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LightCraft includes custom native Rust decoders for Canon (CR2 and CR3), Sony (ARW), Nikon (NEF), and Fujifilm (RAF, including X-Trans sensors), alongside standard JPEG, PNG, and TIFF files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does LightCraft require cloud storage or an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. LightCraft runs 100% locally with zero login, zero cloud storage requirements, zero telemetry, and no recurring subscription fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can LightCraft import existing Adobe Lightroom catalogs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. LightCraft is modeled after Lightroom Classic's folder, rating, color-label, and culling workflow and supports importing Lightroom catalogs so you can migrate without starting from scratch."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does LightCraft accelerate RAW image grading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LightCraft uses a 32-bit floating-point, scene-referred color pipeline powered by WGPU GPU compute kernels with automatic CPU fallback across macOS, Windows, Linux, and WebAssembly."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+
+  <!-- Light is the default. A saved dark choice is applied before paint, no flash. -->
+  <script>
+    if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+  </script>
+
+  <link rel="preload" href="../../assets/css/site.min.css" as="style">
+  <link rel="stylesheet" href="../../assets/css/site.min.css">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github-dark.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github-dark.min.css"></noscript>
+</head>
+
+<body class="flex min-h-screen flex-col bg-white text-stone-800 antialiased dark:bg-stone-950 dark:text-stone-200">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-4 focus:rounded focus:bg-stone-900 focus:px-3 focus:py-2 focus:font-sans focus:text-sm focus:text-white">Skip to content</a>
+
+  <header class="border-b border-stone-200 dark:border-stone-800">
+    <nav class="mx-auto flex max-w-3xl items-center justify-between px-4 py-4 font-sans text-sm" aria-label="Main">
+      <a href="/" aria-label="byteportal.tech - home" class="inline-flex rounded bg-white px-1.5 py-1">
+        <img src="../../assets/Byte-Portal-Logo.svg" alt="byteportal.tech" width="1337" height="317" class="h-10 sm:h-11 w-auto" fetchpriority="high">
+      </a>
+
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
+        class="grid h-11 w-11 place-items-center rounded-full border border-stone-200 text-stone-600 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900 dark:border-stone-700 dark:text-stone-400 dark:hover:text-white dark:focus-visible:outline-white">
+        <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+        </svg>
+        <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="mx-auto w-full max-w-3xl flex-1 px-4 pt-5 pb-12 sm:pt-8 sm:pb-16">
+    <a href="/" class="font-sans text-sm text-stone-500 hover:text-stone-900 dark:hover:text-white">&larr; All posts</a>
+
+    <article class="mt-4 sm:mt-6">
+      <header>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Open Source</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Rust</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">LightCraft</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Lightroom Alternative</span>
+        </div>
+        <h1 class="mt-2.5 text-2xl font-bold leading-snug tracking-tight text-stone-900 sm:text-3xl dark:text-white">LightCraft: Free Open-Source Lightroom Alternative in Rust</h1>
+        <p class="mt-2 font-sans text-sm text-stone-500">
+          <time datetime="2026-12-02">2 December 2026</time> · 4 min read · Docs-first review
+        </p>
+      </header>
+
+      <div class="prose prose-stone mt-6 sm:mt-8 max-w-none text-left sm:text-justify dark:prose-invert">
+        <p>You shoot two thousand RAW photos over a weekend. Now you just want to cull the blurry frames, pull down the highlights, and batch-export JPEGs. Instead, Adobe's Photography Plan bills you every month forever, pushes cloud storage upsells, and locks your edits inside a sprawling catalog database.</p>
+
+        <p><strong>LightCraft</strong> (<a href="https://getartcraft.com/apps/lightcraft" target="_blank" rel="noopener noreferrer">getartcraft.com/apps/lightcraft</a>) offers a local-first escape hatch. Built from scratch in pure <strong>Rust</strong> by Brandon Thomas as part of the <a href="/blogs/artcraft-apps/">ArtCraft open-source suite</a>, LightCraft is a non-destructive photo library manager and RAW developer modeled after Lightroom Classic. Based on the official docs and GitHub repository, this docs-first review breaks down its color pipeline, format support, and real-world limits.</p>
+
+        <div id="quick-answer" class="not-prose my-6 rounded-xl border border-stone-200 bg-stone-50 p-4 sm:p-5 dark:border-stone-800 dark:bg-stone-900/60">
+          <p class="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <svg class="h-4 w-4 text-emerald-600 dark:text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+            </svg>
+            Quick Summary (The Short Version)
+          </p>
+          <ul class="mt-3 space-y-2 font-sans text-sm text-stone-700 dark:text-stone-300">
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it is:</strong> A free, open-source RAW photo editor and catalog manager written in 100% Rust with <code>wgpu</code> GPU compute acceleration.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it does:</strong> Decodes Canon (CR2/CR3), Sony (ARW), Nikon (NEF), and Fujifilm (RAF/X-Trans) RAW files in a 32-bit float pipeline, supports picks/rejects culling, ratings, and Lightroom catalog imports.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>Where it stops:</strong> Zero cloud sync or AI sky-replacement services; built for fast, deterministic local grading and batch export.</span>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="my-8">
+          <img src="../../assets/images/2026/lightcraft/lightcraft-banner.jpg" alt="LightCraft 3D editorial banner showing a dark-mode RAW photo grading workstation in Rust with RGB tone curves, histogram waveforms, and color wheels"
+               width="1200" height="630" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-800">
+          <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">LightCraft brings Lightroom Classic's culling and RAW grading workflow to a lightweight Rust binary. Image: BytePortal.</figcaption>
+        </figure>
+
+        <h2>Inside the 32-bit Rust RAW pipeline</h2>
+        <p>Many lightweight photo viewers only display the low-resolution JPEG preview embedded inside a camera RAW file. When you drag an exposure slider, banding and clipped highlights appear immediately.</p>
+
+        <p>LightCraft runs a <strong>scene-referred, 32-bit floating-point</strong> color pipeline backed by custom native Rust decoders for Canon (<code>.cr2</code>, <code>.cr3</code>), Sony (<code>.arw</code>), Nikon (<code>.nef</code>), and Fujifilm (<code>.raf</code>, including X-Trans sensor layouts). Think of 32-bit float like having extra headroom on a mixing board: you can push shadows three stops without crushing subtle gradients.</p>
+
+        <p>Adjustments execute on your graphics card through <code>wgpu</code> compute kernels—speaking directly to Metal on macOS, DirectX 12 on Windows, and Vulkan on Linux—with an automatic CPU fallback when no discrete GPU is available.</p>
+
+        <figure class="my-8">
+          <img src="../../assets/images/2026/lightcraft/lightcraft-architecture.png" alt="LightCraft Pipeline diagram showing local RAW ingestion, non-destructive pure-Rust GPU grading, and batch JPEG/PNG/TIFF export"
+               width="1200" height="640" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-800">
+          <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">LightCraft pipeline: original RAW files stay untouched on disk while GPU shaders preview recipes in real time. Diagram: BytePortal.</figcaption>
+        </figure>
+
+        <h2>Familiar culling and Lightroom catalog migration</h2>
+        <p>Darktable and RawTherapee are powerful open-source RAW editors, yet photographers bounce off them because their module layouts feel alien compared to Lightroom Classic.</p>
+
+        <p>LightCraft intentionally mirrors Lightroom Classic's muscle memory. You browse local folders without forced cloud uploads, flag picks and rejects while culling a shoot, assign star ratings and color labels, and adjust exposure, white balance, tone curves, and clarity in a clean right-hand panel. Better still, it supports importing existing <strong>Lightroom catalogs</strong> so years of metadata do not vanish when you cancel Creative Cloud.</p>
+
+        <h2>LightCraft vs Lightroom Classic vs Darktable vs RawTherapee</h2>
+        <p>Here is how LightCraft compares to Adobe Lightroom Classic and the established open-source RAW developers:</p>
+
+        <div class="not-prose my-6 overflow-x-auto rounded-xl border border-stone-200 dark:border-stone-800 shadow-sm">
+          <table class="w-full text-left font-sans text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-stone-100 dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800">
+                <th class="p-3.5 font-semibold text-stone-900 dark:text-white">Feature</th>
+                <th class="p-3.5 font-semibold text-orange-600 dark:text-orange-400">LightCraft</th>
+                <th class="p-3.5 font-semibold text-stone-700 dark:text-stone-300">Lightroom Classic</th>
+                <th class="p-3.5 font-semibold text-stone-700 dark:text-stone-300">Darktable</th>
+                <th class="p-3.5 font-semibold text-stone-700 dark:text-stone-300">RawTherapee</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 dark:divide-stone-800 bg-white dark:bg-stone-950">
+              <tr>
+                <td class="p-3.5 font-medium text-stone-900 dark:text-white">Engine / Stack</td>
+                <td class="p-3.5 text-stone-700 dark:text-stone-300"><strong>Pure Rust + WGPU</strong></td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400">C++ / Lua / Creative Cloud</td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400">C / OpenCL / GTK</td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400">C++ / GTK</td>
+              </tr>
+              <tr class="bg-stone-50 dark:bg-stone-900/40">
+                <td class="p-3.5 font-medium text-stone-900 dark:text-white">Color Pipeline</td>
+                <td class="p-3.5 text-stone-700 dark:text-stone-300">32-bit float scene-referred</td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400">16-bit / 32-bit ProPhoto</td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400">32-bit float scene-referred</td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400">32-bit float</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-medium text-stone-900 dark:text-white">Lightroom Migration</td>
+                <td class="p-3.5 text-stone-700 dark:text-stone-300"><strong>Catalog Import Supported</strong></td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400">Native <code>.lrcat</code></td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400">Partial import</td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400">No catalog manager</td>
+              </tr>
+              <tr class="bg-stone-50 dark:bg-stone-900/40">
+                <td class="p-3.5 font-medium text-stone-900 dark:text-white">AI / CLI Automation</td>
+                <td class="p-3.5 text-stone-700 dark:text-stone-300"><strong>CLI, JSON &amp; MCP Server</strong></td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400">Cloud Firefly UI</td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400"><code>darktable-cli</code> + Lua</td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400"><code>rawtherapee-cli</code></td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-medium text-stone-900 dark:text-white">Pricing &amp; Telemetry</td>
+                <td class="p-3.5 text-stone-700 dark:text-stone-300"><strong>Free, Open Source, Zero Telemetry</strong></td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400">$11.99/mo+ (Account required)</td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400">Free (GPLv3)</td>
+                <td class="p-3.5 text-stone-600 dark:text-stone-400">Free (GPLv3)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Running LightCraft locally or via MCP</h2>
+        <p>Like <a href="/blogs/photocraft/">PhotoCraft</a> and <a href="/blogs/anicraft/">AniCraft</a>, LightCraft compiles to a native binary on macOS, Windows, and Linux—plus WebAssembly (WASM) for browser previews. It also exposes a CLI, a JSON control interface, and a <strong>Model Context Protocol (MCP)</strong> server so coding agents or batch scripts can apply presets and export folders automatically.</p>
+
+        <pre><code class="language-bash"># Clone and launch LightCraft with GPU acceleration
+git clone https://github.com/storytold/lightcraft.git
+cd lightcraft
+cargo run --release</code></pre>
+
+        <p>When you need pixel-level retouching, layer masks, or composite graphics after grading a RAW frame, you can hand the exported TIFF or PNG directly over to <a href="/blogs/photocraft/">PhotoCraft</a> without leaving the ArtCraft ecosystem.</p>
+
+        <h2>What LightCraft is not</h2>
+        <p>Before replacing Adobe Lightroom on a commercial wedding shoot, keep these practical limits in mind:</p>
+        <ul>
+          <li><strong>No Adobe cloud sync:</strong> There is no Creative Cloud mobile sync to edit photos on an iPad and resume on desktop via Adobe's servers. Your files stay strictly local.</li>
+          <li><strong>No generative AI object removal:</strong> LightCraft does not ship cloud-powered generative fill or AI sky replacement. It sticks to deterministic optical and color math.</li>
+          <li><strong>Verify niche camera bodies first:</strong> While major Canon, Sony, Nikon, and Fujifilm RAW formats are covered, brand-new camera bodies or obscure medium-format RAW variants should be tested before deleting backups.</li>
+        </ul>
+
+        <h2>The takeaway</h2>
+        <p>LightCraft gives photographers a fast, subscription-free RAW workflow in pure Rust without forcing them to relearn an unfamiliar interface or surrender their files to the cloud. Grab a build from <a href="https://getartcraft.com/apps/lightcraft" target="_blank" rel="noopener noreferrer">getartcraft.com/apps/lightcraft</a> or inspect <a href="https://github.com/storytold/lightcraft" target="_blank" rel="noopener noreferrer">storytold/lightcraft on GitHub</a> on a spare folder of RAW shots this week.</p>
+      </div>
+
+      <footer class="mt-8 border-t border-stone-200 pt-6 text-sm text-stone-500 dark:border-stone-800">
+        <p>Primary Sources: <a href="https://getartcraft.com/apps/lightcraft" target="_blank" rel="noopener noreferrer" class="underline hover:text-stone-900 dark:hover:text-white">ArtCraft LightCraft Docs</a> and <a href="https://github.com/storytold/lightcraft" target="_blank" rel="noopener noreferrer" class="underline hover:text-stone-900 dark:hover:text-white">storytold/lightcraft on GitHub</a>. Image credits: Editorial banner and architecture diagram created by byteportal.tech.</p>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="border-t border-stone-200 dark:border-stone-800">
+    <div class="mx-auto flex max-w-3xl flex-col items-center justify-between gap-4 px-4 py-8 font-sans text-xs text-stone-500 sm:flex-row">
+      <p>&copy; 2026 Byte Portal. Factual, fluff-free technology reviews.</p>
+      <div class="flex gap-4">
+        <a href="/" class="hover:text-stone-900 dark:hover:text-white">Home</a>
+        <a href="/about/" class="hover:text-stone-900 dark:hover:text-white">About</a>
+        <a href="/privacy/" class="hover:text-stone-900 dark:hover:text-white">Privacy</a>
+        <a href="/feed.xml" class="hover:text-stone-900 dark:hover:text-white">RSS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

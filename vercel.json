@@ -14,6 +14,21 @@
       "permanent": false
     },
     {
+      "source": "/lightcraft",
+      "destination": "/blogs/lightcraft/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lightcraft/",
+      "destination": "/blogs/lightcraft/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lightcraft/:path+",
+      "destination": "/blogs/lightcraft/:path+",
+      "statusCode": 301
+    },
+    {
       "source": "/anicraft",
       "destination": "/blogs/anicraft/",
       "statusCode": 301

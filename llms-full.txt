@@ -4,6 +4,29 @@
 
 ---
 
+# Article: LightCraft: Free Open-Source Lightroom Alternative in Rust
+
+- URL: https://www.byteportal.tech/blogs/lightcraft/
+- Published: 2026-12-02
+- Author: Byte Portal
+- Tags: Open Source, Rust, LightCraft, Lightroom Alternative, RAW Photo Editor, ArtCraft
+
+## Summary
+LightCraft (https://getartcraft.com/apps/lightcraft) is a free, open-source non-destructive photo library manager and RAW developer written from scratch in pure Rust by Brandon Thomas as part of the ArtCraft suite. Built around a 32-bit floating-point, scene-referred color pipeline powered by WGPU compute kernels (with automatic CPU fallback), it decodes Canon (CR2/CR3), Sony (ARW), Nikon (NEF), and Fujifilm (RAF, including X-Trans) RAW files natively. Modeled after Lightroom Classic, LightCraft supports folder-based local catalogs, picks/rejects culling, star ratings, color labels, Lightroom catalog imports, and exposes a CLI, JSON control interface, and Model Context Protocol (MCP) server.
+
+## Key Takeaways
+1. **Native Rust RAW decoding:** Supports Canon CR2/CR3, Sony ARW, Nikon NEF, and Fujifilm RAF/X-Trans in a 32-bit float scene-referred pipeline.
+2. **GPU-accelerated via WGPU:** Runs non-destructive adjustments on Metal, DirectX 12, or Vulkan with automatic CPU fallback across macOS, Windows, Linux, and WebAssembly.
+3. **Lightroom Classic workflow & migration:** Supports local folder libraries, culling, ratings, color labels, and importing existing Lightroom catalogs.
+4. **Zero cloud lock-in or telemetry:** No account, no cloud upload, and no subscription; integrates with PhotoCraft for pixel retouching and MCP for AI automation.
+
+## Limitations
+- **No Adobe cloud sync:** Files and edits stay strictly local with no Creative Cloud mobile sync.
+- **No generative AI fill:** Focuses on deterministic optical and color grading rather than cloud-based object removal or sky replacement.
+- **Verify brand-new camera bodies:** Test obscure or newly released camera RAW variants before retiring your backup workflow.
+
+---
+
 # Article: AniCraft: Free Open-Source Adobe Animate Alternative in Rust
 
 - URL: https://www.byteportal.tech/blogs/anicraft/
