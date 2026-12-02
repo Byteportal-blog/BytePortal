@@ -283,7 +283,7 @@
             </thead>
             <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
               <tr>
-                <td class="p-3 font-semibold text-stone-900 dark:text-white">PhotoCraft</td>
+                <td class="p-3 font-semibold text-stone-900 dark:text-white"><a href="/blogs/photocraft/" class="underline hover:text-orange-600 dark:hover:text-orange-400">PhotoCraft</a></td>
                 <td class="p-3 text-emerald-600 dark:text-emerald-400 font-medium">Adobe Photoshop</td>
                 <td class="p-3 text-stone-600 dark:text-stone-300">Raster Editing &amp; Retouching</td>
                 <td class="p-3 text-stone-600 dark:text-stone-300">PSD import/export, layer masks, adjustment layers, GPU brushes.</td>
@@ -313,13 +313,13 @@
                 <td class="p-3 text-stone-600 dark:text-stone-300">Master pages, multi-column spreads, typography grids, print bleeds.</td>
               </tr>
               <tr>
-                <td class="p-3 font-semibold text-stone-900 dark:text-white">LightCraft</td>
+                <td class="p-3 font-semibold text-stone-900 dark:text-white"><a href="/blogs/lightcraft/" class="underline hover:text-orange-600 dark:hover:text-orange-400">LightCraft</a></td>
                 <td class="p-3 text-emerald-600 dark:text-emerald-400 font-medium">Adobe Lightroom</td>
                 <td class="p-3 text-stone-600 dark:text-stone-300">RAW Photo Development</td>
                 <td class="p-3 text-stone-600 dark:text-stone-300">Non-destructive RAW decoding, tone curve grading, batch export.</td>
               </tr>
               <tr>
-                <td class="p-3 font-semibold text-stone-900 dark:text-white">AniCraft</td>
+                <td class="p-3 font-semibold text-stone-900 dark:text-white"><a href="/blogs/anicraft/" class="underline hover:text-orange-600 dark:hover:text-orange-400">AniCraft</a></td>
                 <td class="p-3 text-emerald-600 dark:text-emerald-400 font-medium">Adobe Animate (Flash)</td>
                 <td class="p-3 text-stone-600 dark:text-stone-300">2D Animation</td>
                 <td class="p-3 text-stone-600 dark:text-stone-300">Frame-by-frame timeline, onion skinning, vector character bones.</td>
@@ -373,7 +373,7 @@
         <h2>Detailed Breakdown: 1-to-1 Ditto Explanation</h2>
 
         <h3>1. PhotoCraft ↔ Adobe Photoshop</h3>
-        <p>Photoshop is the undisputed king of raster photo manipulation, but has accumulated decades of legacy code and telemetry. <strong>PhotoCraft</strong> replicates the essential raster workflow: non-destructive layer stacks, blending modes (Multiply, Screen, Overlay), clipping masks, and adjustment layers (Curves, Levels, Hue/Saturation). It features a custom PSD file parser so you can open existing Photoshop projects directly, render brushes using hardware compute shaders, and export clean PNG, JPEG, WebP, and PSD assets.</p>
+        <p>Photoshop is the undisputed king of raster photo manipulation, but has accumulated decades of legacy code and telemetry. <a href="/blogs/photocraft/"><strong>PhotoCraft</strong></a> replicates the essential raster workflow: non-destructive layer stacks, blending modes (Multiply, Screen, Overlay), clipping masks, and adjustment layers (Curves, Levels, Hue/Saturation). It features a custom PSD file parser so you can open existing Photoshop projects directly, render brushes using hardware compute shaders, and export clean PNG, JPEG, WebP, and PSD assets. (<a href="/blogs/photocraft/">Read our full PhotoCraft review &rarr;</a>)</p>
 
         <h3>2. VectorCraft ↔ Adobe Illustrator</h3>
         <p>Illustrator's primary strength is resolution-independent vector precision. <strong>VectorCraft</strong> duplicates this with an in-house Bézier geometry engine written entirely in Rust. It provides pen and path tools, boolean operations (Union, Intersect, Difference, Exclusion), typography kerning, and infinite canvas zooming with zero sub-pixel latency. Files are saved and exported directly to standard SVG and print-ready PDF formats.</p>
@@ -388,10 +388,10 @@
         <p>While <strong>DesignCraft</strong> targets multi-page publication layouts, print bleeds, master pages, and column margins (replacing InDesign), <strong>FigCraft</strong> targets modern screen design, application UI wireframes, and responsive component layouts (replacing Figma). Unlike Figma, FigCraft operates completely offline on your local drive with zero cloud storage dependencies.</p>
 
         <h3>6. LightCraft ↔ Adobe Lightroom</h3>
-        <p>Photographers dealing with hundreds of gigabytes of camera files need fast ingest and non-destructive grading. <strong>LightCraft</strong> decodes raw sensor formats from Sony, Canon, Nikon, and Fujifilm. It gives you exposure, shadows, highlights, and tone curve adjustments that update in real time without creating duplicate files on disk.</p>
+        <p>Photographers dealing with hundreds of gigabytes of camera files need fast ingest and non-destructive grading. <a href="/blogs/lightcraft/"><strong>LightCraft</strong></a> decodes raw sensor formats from Sony, Canon, Nikon, and Fujifilm. It gives you exposure, shadows, highlights, and tone curve adjustments that update in real time without creating duplicate files on disk. (<a href="/blogs/lightcraft/">Read our full LightCraft review &rarr;</a>)</p>
 
         <h3>7. AniCraft ↔ Adobe Animate</h3>
-        <p>For hand-drawn and digital 2D animation, <strong>AniCraft</strong> provides traditional onion skinning (viewing previous and next frames at reduced opacity), frame-by-frame vector drawing, and character rigging. It exports to sprite sheets, animated GIFs, and WebM video.</p>
+        <p>For hand-drawn and digital 2D animation, <a href="/blogs/anicraft/"><strong>AniCraft</strong></a> provides traditional onion skinning (viewing previous and next frames at reduced opacity), frame-by-frame vector drawing, and character rigging. It exports to Lottie, sprite sheets, animated GIFs, and WebM video. (<a href="/blogs/anicraft/">Read our full AniCraft review &rarr;</a>)</p>
 
         <h3>8. SoundCraft ↔ Adobe Audition</h3>
         <p>Audio recording and mixing requires ultra-low latency to prevent buffer overruns. <strong>SoundCraft</strong> connects directly to your operating system's audio stack via Rust's CPAL (Cross-Platform Audio Library). It handles multi-track microphone recording, noise gating, EQ filters, audio clip trimming, and mastering for podcasts and video soundtracks.</p>
@@ -411,7 +411,7 @@
         <h2>AI-Native Workflow: Model Context Protocol (MCP)</h2>
         <p>One of the most revolutionary aspects of Brandon Thomas's ArtCraft architecture is its integration with the <strong>Model Context Protocol (MCP)</strong>.</p>
 
-        <p>Because the apps are native and open source, each tool exposes an MCP server interface. This means AI coding agents (such as Claude Code, Cursor, or Antigravity) can connect directly to your running ArtCraft instance to inspect layers, generate vector shapes, automate batch photo cropping, or trim video clips using plain natural language commands.</p>
+        <p>Because the apps are native and open source, each tool exposes an MCP server interface. This means AI coding agents (such as Claude Code, Cursor, or Antigravity) can connect directly to your running ArtCraft instance to inspect layers, generate vector shapes, automate batch photo cropping, or trim video clips using plain natural language commands. If you want to use the same agent-driven approach to study and rebuild apps from scratch, check out our guide to <a href="/blogs/craft-anything/"><strong>Craft Anything</strong></a>.</p>
 
         <pre><code class="language-bash"># Example: An AI agent issuing commands to VectorCraft via MCP
 vectorcraft --mcp-server --port 9120</code></pre>
