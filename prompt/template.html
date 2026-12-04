@@ -163,10 +163,10 @@
         </p>
       </header>
 
-      <div class="prose prose-stone mt-6 sm:mt-8 max-w-none text-left sm:text-justify dark:prose-invert">
-        <p>Opening paragraph. State the friction or problem directly.</p>
+      <div class="prose prose-stone mt-6 sm:mt-8 max-w-none text-left dark:prose-invert">
+        <p>Opening paragraph. Start inside the friction, in two or three sentences. The reader should recognise their own problem here.</p>
 
-        <!-- Quick Summary Box: Scannable answer block for readers and AI search extractors -->
+        <!-- Quick Summary Box: answer the search query in the first screen, for readers and AI search extractors -->
         <div id="quick-answer" class="not-prose my-6 rounded-xl border border-stone-200 bg-stone-50 p-4 sm:p-5 dark:border-stone-800 dark:bg-stone-900/60">
           <p class="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
             <svg class="h-4 w-4 text-emerald-600 dark:text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -190,17 +190,44 @@
           </ul>
         </div>
 
-        <h2>Section Heading</h2>
-        <p>Explain the core solution with clear, concise examples.</p>
+        <h2>What does it actually do?</h2>
+        <p>Answer the question in the first sentence. Then give a real example, a real command, a real number.</p>
 
-        <pre><code class="language-javascript">// Code snippet
+        <pre><code class="language-javascript">// Real command, real output - the output is the proof
 const solve = (problem) => `solved ${problem}`;</code></pre>
 
+        <!-- Official screenshot or docs diagram. Credit the source in the caption and the footer. -->
         <figure>
-          <img src="../../assets/images/2026/post-slug/example.jpg" alt="Descriptive alt text for diagram"
+          <img src="../../assets/images/2026/post-slug/docs-example.jpg" alt="The deploy panel in the official docs, showing the build command and output log"
                width="1200" height="675" loading="lazy" decoding="async">
-          <figcaption>Caption in the reader's own words.</figcaption>
+          <figcaption>The deploy panel from the official docs. Image: <a href="https://example.com/docs">Example docs</a>.</figcaption>
         </figure>
+
+        <h2>How does it compare?</h2>
+        <p>Use a table when three or more things differ. One line per option beats three paragraphs of prose.</p>
+        <div class="not-prose my-6 overflow-x-auto">
+          <table class="w-full border-collapse text-left font-sans text-sm">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <th class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Option</th>
+                <th class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Best for</th>
+                <th class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Weak spot</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td class="py-2 px-3">Tool A</td>
+                <td class="py-2 px-3">Fast local runs</td>
+                <td class="py-2 px-3">No cloud parity</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3">Tool B</td>
+                <td class="py-2 px-3">Full parity</td>
+                <td class="py-2 px-3">Slow, heavier setup</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <h2>Frequently Asked Questions</h2>
         <div class="space-y-4">
@@ -227,6 +254,12 @@ const solve = (problem) => `solved ${problem}`;</code></pre>
           <span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Tag 1</span>
           <span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Tag 2</span>
         </div>
+        <!-- Image credits: fill in every third-party image, or delete this block if all images are original. -->
+        <p class="mt-4 font-sans text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+          <strong class="font-semibold text-stone-600 dark:text-stone-300">Image credits:</strong>
+          Example screenshot from <a href="https://example.com/" class="underline underline-offset-2 hover:text-stone-900 dark:hover:text-white">Example</a>;
+          diagram from <a href="https://example.com/docs" class="underline underline-offset-2 hover:text-stone-900 dark:hover:text-white">Example docs</a>.
+        </p>
       </footer>
     </article>
 

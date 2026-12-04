@@ -11,7 +11,15 @@
       <link>https://www.byteportal.tech/</link>
     </image>
     <atom:link href="https://www.byteportal.tech/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+
+    <item>
+      <title>Supabase Free Tier Limits 2026: What 500 MB Really Gets You</title>
+      <link>https://www.byteportal.tech/blogs/supabase-free-tier/</link>
+      <guid isPermaLink="true">https://www.byteportal.tech/blogs/supabase-free-tier/</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>500 MB Postgres, 1 GB storage, 50k MAU, 2 projects, and a pause after 7 idle days. The real Supabase free tier limits and the first paid month.</description>
+    </item>
 
     <item>
       <title>LightCraft: Free Open-Source Lightroom Alternative in Rust</title>

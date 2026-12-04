@@ -4,6 +4,30 @@
 
 ---
 
+# Article: Supabase Free Tier Limits 2026: What 500 MB Really Gets You
+
+- URL: https://www.byteportal.tech/blogs/supabase-free-tier/
+- Published: 2026-12-04
+- Author: Byte Portal
+- Tags: Supabase, Postgres, Free Tier, Backend
+
+## Summary
+Supabase's Free plan is a permanent, no-card backend built on real Postgres, with Auth, Storage, Realtime, and Edge Functions on top. Each project includes 500 MB of database size, 1 GB of file storage with a 50 MB upload cap, 5 GB of egress, 50,000 monthly active users, 200 concurrent Realtime connections, and 500,000 Edge Function invocations. The Free plan allows two active projects and pauses any project with low database activity for seven days; paused projects can be restored for up to one year.
+
+## Key Takeaways
+1. **Real Postgres, small quotas:** 500 MB per project, with roughly 40–60 MB already used by extensions, schemas, and default data.
+2. **The inactivity pause is the catch:** A week of low database activity pauses the project; a few requests per day or a daily keepalive prevents it.
+3. **No automatic backups on Free:** Logs last one day, and you must run your own `pg_dump` if the data matters.
+4. **Pro starts at $25, not $5:** The plan includes a $10 compute credit that covers one Micro instance; a second Micro project costs about $35 total.
+5. **Self-hosting trades money for operations:** Docker runs a single project without branching, managed backups, PITR, analytics, or the Management API.
+
+## Limitations
+- **Two active projects only:** Pause or delete one before creating another on the Free plan.
+- **No PITR or custom domains:** Custom domains are a $10/month add-on on paid plans; PITR is $100/month per seven days of retention.
+- **Not a production SLA:** One day of logs and no managed backups make Free suitable for demos and small apps, not payment or compliance workloads.
+
+---
+
 # Article: LightCraft: Free Open-Source Lightroom Alternative in Rust
 
 - URL: https://www.byteportal.tech/blogs/lightcraft/

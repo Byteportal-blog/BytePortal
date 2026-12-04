@@ -8,6 +8,7 @@
 - Standards: Hands-on tested, factual, fluff-free, zero sponsored bias.
 
 ## Core Articles
+- [Supabase Free Tier Limits 2026: What 500 MB Really Gets You](https://www.byteportal.tech/blogs/supabase-free-tier/): Docs-first breakdown of the Supabase Free plan, covering 500 MB Postgres, 1 GB storage, 5 GB egress, 50,000 MAU, 2 active projects, the 7-day inactivity pause, missing automatic backups, real Pro pricing from $25/month plus compute, and when Docker self-hosting makes sense.
 - [LightCraft: Free Open-Source Lightroom Alternative in Rust](https://www.byteportal.tech/blogs/lightcraft/): Docs-first review of LightCraft from the ArtCraft suite, covering native Rust RAW decoders (CR2/CR3, ARW, NEF, RAF/X-Trans), 32-bit float WGPU grading, Lightroom catalog import, and zero-telemetry local storage.
 - [AniCraft: Free Open-Source Adobe Animate Alternative in Rust](https://www.byteportal.tech/blogs/anicraft/): Docs-first review of AniCraft from the ArtCraft suite, covering native .fla/.xfl and SVG import, pure-Rust egui timeline tweening, Lottie and sprite sheet exports, and built-in MCP agent support.
 - [Craft Anything: Reverse-Engineer & Rebuild Apps with AI](https://www.byteportal.tech/blogs/craft-anything/): Guide to Craft Anything from the ArtCraft ecosystem, detailing its 320+ Rust decoders, clean-room vs deep inspection modes, Model Context Protocol (MCP) agent bridge, and automated visual and behavioral diff verification loop.

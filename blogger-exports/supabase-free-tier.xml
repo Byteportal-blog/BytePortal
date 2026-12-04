@@ -1,0 +1,205 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:gd='http://schemas.google.com/g/2005'>
+  <title type='html'>Byte Portal</title>
+  <generator>Blogger</generator>
+  <updated>2026-12-04T08:40:04.000Z</updated>
+  <entry>
+    <category scheme='http://schemas.google.com/g/2005#kind' term='http://schemas.google.com/blogger/2008/kind#post'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Supabase'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Postgres'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Free Tier'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Backend'/>
+    <id>tag:blogger.com,1999:blog-8931891139247852068.post-supabase-free-tier</id>
+    <published>2026-12-04T08:40:04.000Z</published>
+    <updated>2026-12-04T08:40:04.000Z</updated>
+    <title type='html'>Supabase Free Tier Limits 2026: What 500 MB Really Gets You</title>
+    <content type='html'><![CDATA[
+    <div style="padding: 12px 16px; background: #f4f4f5; border-left: 4px solid #18181b; margin-bottom: 24px; font-family: sans-serif;">
+      <strong>Note:</strong> This article was originally published on <a href="https://www.byteportal.tech/blogs/supabase-free-tier/" target="_blank" rel="noopener">BytePortal</a>.
+    </div>
+    
+
+        <p>Supabase gives you a real Postgres database, auth, file storage, and edge functions for $0. That is not a trial. It is a permanent free plan, and it is good enough to ship a small app.</p>
+
+        <p>Then the app goes quiet for a week and the project pauses. Or the database crosses 500 MB and requests start returning 402. The free tier is generous. It is not unlimited, and the edges are sharp.</p>
+
+        <!-- Quick Summary Box: answer the search query in the first screen, for readers and AI search extractors -->
+        <div id="quick-answer" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin:24px 0; font-family:sans-serif;">
+          <p class="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <span style="display:inline-block; font-size:18px; color:#059669; margin-right:6px; vertical-align:middle;">✔</span>
+            Quick Summary (The Short Version)
+          </p>
+          <ul class="mt-3 space-y-2 font-sans text-sm text-stone-700 dark:text-stone-300">
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it is:</strong> A managed Postgres database plus auth, storage, realtime, and edge functions. No credit card, unlimited API requests.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>The hard numbers:</strong> 500 MB database, 1 GB file storage, 5 GB egress, 50,000 monthly active users, and 2 active projects.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>Where it stops:</strong> Projects pause after 7 idle days, Free has no automatic backups, logs last 1 day, and 500 MB fills faster than you expect.</span>
+            </li>
+          </ul>
+        </div>
+
+        <h2>What does the free plan actually include?</h2>
+        <p>It is a full backend with small quotas. The database is real Postgres, so <code>psql</code>, Prisma, Drizzle, and every Postgres client work.</p>
+
+        <div class="not-prose my-6 overflow-x-auto">
+          <table style="width:100%; border-collapse:collapse; margin:24px 0; font-family:sans-serif; font-size:14px; border:1px solid #e2e8f0;">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Resource</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Free</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Pro (from $25/mo)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Database</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">500 MB per project</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">8 GB disk per project</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">File storage</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">1 GB, 50 MB max upload</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">100 GB, 500 GB max upload</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Egress</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">5 GB per month</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">250 GB per month</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Monthly active users</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">50,000</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">100,000</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Edge Function calls</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">500,000 per month</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">2 million per month</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Active projects</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">2</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Extra projects from $10/mo</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Backups</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">None automatic</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Daily, kept 7 days</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Inactive pausing</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">After 7 days</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Never</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>The plan fits a weekend build, not a business you forget about.</p>
+
+        <figure class="my-8">
+          <img src="https://www.byteportal.tech/assets/images/2026/supabase-free-tier/supabase-architecture.png" alt="Official Supabase architecture diagram: Envoy routes requests to Auth, REST, Realtime, Storage, Functions, and GraphQL services, all backed by one Postgres database"
+               width="1600" height="767" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-800">
+          <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">Every project is this stack: Envoy routes to Auth, REST, Realtime, Storage, Functions, and GraphQL, all on one Postgres database. Image: <a href="https://supabase.com/docs/guides/getting-started/architecture">Supabase architecture docs</a> (Apache 2.0).</figcaption>
+        </figure>
+
+        <h2>How far does 500 MB of Postgres go?</h2>
+        <p>About 440–460 MB of your own data. A new project starts at 40–60 MB, because extensions, schemas, and default data already take space.</p>
+
+        <p>Text is cheap; images and PDFs are not. Put files in Storage and keep only the URL in Postgres. Indexes and materialized views also count.</p>
+
+        <p>Check your size with the query from Supabase's docs:</p>
+
+        <pre><code class="language-sql">select
+  pg_size_pretty(sum(pg_database_size(pg_database.datname)))
+from pg_database;</code></pre>
+
+        <p>Deleting rows does not shrink the number immediately: Postgres keeps dead tuples until vacuum runs. A table can look empty and still be large.</p>
+
+        <p>Crossing 500 MB does not trigger read-only mode. It triggers a fair-use restriction: requests return HTTP 402 until you upgrade or the cycle resets.</p>
+
+        <h2>When does a free project pause?</h2>
+        <p>After a week of low database activity. Supabase emails a warning a week before, then a confirmation. Visiting the dashboard or making a few API calls resets the clock.</p>
+
+        <p>A few requests a day is enough. For a demo or staging app, a daily cron job that runs <code>select 1</code> keeps it awake. That is activity, not a billing trick.</p>
+
+        <p>A paused project is not deleted. Restore it within a year and its data and config come back. Then it is gone.</p>
+
+        <h2>What does upgrading actually cost?</h2>
+        <p>$25 per month for one project on Micro compute, not $25 for an unlimited org. Pro includes a $10 compute credit, and one Micro instance costs $10, so the first project is covered. A second Micro project makes it $35.</p>
+
+        <p>That buys 8 GB of disk, 100 GB of storage, 250 GB of egress, 100k MAU, 7-day backups, and no pausing. PITR is $100/month extra; a custom domain costs $10/month.</p>
+
+        <p>So the decision is $0 or $25, with no $5 middle tier.</p>
+
+        <h2>Should you self-host instead?</h2>
+        <p>Only if you want to own the operations. The Docker Compose setup runs as a single project. Branching, managed backups, PITR, advanced metrics, analytics, and the Management API are not included.</p>
+
+        <p>You also become the on-call DBA: patching, backups, monitoring, and recovery are yours. The upside is control and no telemetry.</p>
+
+        <p>If you already self-host, you made this trade with <a href="https://www.byteportal.tech/blogs/coolify-vs-dokploy/">Coolify or Dokploy</a>. If not, read the comparison.</p>
+
+        <p>For local development, skip self-hosting. The CLI runs the full stack locally, and that stack is not hardened for production. Output is trimmed:</p>
+
+        <pre><code class="language-bash">npx supabase init
+npx supabase start
+
+# Started supabase local development setup.
+# Studio      http://127.0.0.1:54323
+# Project URL http://127.0.0.1:54321
+# Database    postgresql://postgres:postgres@127.0.0.1:54322/postgres</code></pre>
+
+        <figure class="my-8">
+          <img src="https://www.byteportal.tech/assets/images/2026/supabase-free-tier/local-studio.webp" alt="Supabase Studio running locally, showing the project home page with JavaScript, Python, and Flutter client libraries and example project cards"
+               width="1600" height="1043" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-800">
+          <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">Supabase Studio after <code>supabase start</code>, running locally on port 54323. Image: <a href="https://supabase.com/docs/guides/local-development/cli/getting-started">Supabase CLI docs</a> (Apache 2.0).</figcaption>
+        </figure>
+
+        <p>It needs Node 20+ and a container runtime, and tests migrations without touching your free quota.</p>
+
+        <h2>What it is not</h2>
+        <ul>
+          <li><strong>Not a backup service.</strong> Free has no automatic backups. Run <code>pg_dump</code> on a schedule and store the file somewhere else.</li>
+          <li><strong>Not unlimited projects.</strong> Two active projects. Pause or delete one before you start the next.</li>
+          <li><strong>Not production-grade on Free.</strong> One day of logs, no backups, and a project that sleeps. Fine for a demo, risky for paying users.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is Supabase free forever?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes. It is permanent, not a trial, and needs no card. You get two active projects. Supabase makes money when you outgrow the quotas.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">What happens when a Supabase project is paused?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">It stops serving requests but keeps its data. Resume it from the dashboard within a year and it returns to its previous state, data included.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Can I use the free tier for production?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">For a small, low-traffic app, yes, with a daily keepalive and an external <code>pg_dump</code>. If it takes payments or holds data you cannot lose, pay the $25.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Does the free tier include a custom domain?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">No. Custom domains are a $10 per month add-on on paid plans. On Free you use the project's <code>*.supabase.co</code> URL.</p>
+          </div>
+        </div>
+
+        <h2>Takeaway</h2>
+        <p>Supabase's free tier is the best free Postgres you can get without running a server. It is also a trial by another name once your app gets real traffic.</p>
+
+        <p>This week, run the size query, set up a weekly <code>pg_dump</code>, and mark the day you expect to cross 500 MB. If it is soon, budget $25 now.</p>
+
+        <p><strong>Sources:</strong> <a href="https://supabase.com/pricing">Supabase pricing</a>, <a href="https://supabase.com/docs/guides/platform/project-pausing">project pausing</a>, <a href="https://supabase.com/docs/guides/platform/database-size">database and disk size</a>, <a href="https://supabase.com/docs/guides/self-hosting">self-hosting</a>, and <a href="https://supabase.com/docs/guides/local-development/cli/getting-started">Supabase CLI</a> docs.</p>
+      ]]></content>
+    <author>
+      <name>Byte Portal</name>
+    </author>
+  </entry>
+</feed>
