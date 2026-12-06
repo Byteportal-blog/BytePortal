@@ -11,7 +11,15 @@
       <link>https://www.byteportal.tech/</link>
     </image>
     <atom:link href="https://www.byteportal.tech/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
+
+    <item>
+      <title>Make Videos with React: Remotion Tutorial for Developers</title>
+      <link>https://www.byteportal.tech/blogs/remotion/</link>
+      <guid isPermaLink="true">https://www.byteportal.tech/blogs/remotion/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Make videos with React using Remotion. Build frame-accurate MP4s from components, render with one CLI command, and see exactly where it stops.</description>
+    </item>
 
     <item>
       <title>Supabase Free Tier Limits 2026: What 500 MB Really Gets You</title>

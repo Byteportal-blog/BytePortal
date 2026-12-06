@@ -4,6 +4,31 @@
 
 ---
 
+
+# Article: Make Videos with React: Remotion Tutorial for Developers
+
+- URL: https://www.byteportal.tech/blogs/remotion/
+- Published: 2026-12-06
+- Author: Byte Portal
+- Tags: React, Remotion, Video, Developer Tools
+
+## Summary
+Remotion is a React framework that renders video frame by frame instead of recording a screen. A composition is a React component with a width, height, frame rate and duration; `useCurrentFrame()` returns the current frame and `interpolate()` maps it to CSS properties. Rendering uses headless Chrome for screenshots and FFmpeg for encoding. The same composition can render locally through the CLI, on a server through the Node.js API, on AWS Lambda, or play live in a React app through `@remotion/player`.
+
+## Key Takeaways
+1. **Video as code:** A 60-frame, 30 fps composition is two seconds. The blank template rendered a 640×360 MP4 with `npx remotion render HelloWorld out/hello.mp4` on Remotion 4.0.548.
+2. **Data beats manual exports:** One composition plus JSON input props can generate hundreds of personalised clips, reusing the product's own React components and design tokens.
+3. **Free for small teams:** Individuals and companies of up to 3 people can use Remotion commercially for free; larger companies pay from $0.01 per render ($100/month minimum) or $25/month per seat.
+4. **Platform limits are real:** macOS 15+, Node 20.19+ for the current blank template, and Linux with glibc 2.35+; Alpine and NixOS are unsupported.
+
+## Limitations
+- **Not a footage editor:** It can place and cut clips, but trimming long recordings still belongs in a timeline app.
+- **Render cost:** Chrome plus FFmpeg needs CPU, RAM and disk; 4K or long videos are not instant.
+- **Frame-driven animation only:** CSS transitions flicker because the renderer jumps between frames.
+- **Licence above 3 people:** Commercial use requires a company licence once the team grows.
+
+---
+
 # Article: Supabase Free Tier Limits 2026: What 500 MB Really Gets You
 
 - URL: https://www.byteportal.tech/blogs/supabase-free-tier/

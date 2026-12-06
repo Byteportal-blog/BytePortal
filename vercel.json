@@ -14,6 +14,21 @@
       "permanent": false
     },
     {
+      "source": "/remotion",
+      "destination": "/blogs/remotion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/remotion/",
+      "destination": "/blogs/remotion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/remotion/:path+",
+      "destination": "/blogs/remotion/:path+",
+      "statusCode": 301
+    },
+    {
       "source": "/lightcraft",
       "destination": "/blogs/lightcraft/",
       "statusCode": 301

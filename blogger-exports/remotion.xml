@@ -1,0 +1,213 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:gd='http://schemas.google.com/g/2005'>
+  <title type='html'>Byte Portal</title>
+  <generator>Blogger</generator>
+  <updated>2026-12-06T18:10:14.000Z</updated>
+  <entry>
+    <category scheme='http://schemas.google.com/g/2005#kind' term='http://schemas.google.com/blogger/2008/kind#post'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='React'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Remotion'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Video'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Developer Tools'/>
+    <id>tag:blogger.com,1999:blog-8931891139247852068.post-remotion</id>
+    <published>2026-12-06T18:10:14.000Z</published>
+    <updated>2026-12-06T18:10:14.000Z</updated>
+    <title type='html'>Make Videos with React: Remotion Tutorial for Developers</title>
+    <content type='html'><![CDATA[
+    <div style="padding: 12px 16px; background: #f4f4f5; border-left: 4px solid #18181b; margin-bottom: 24px; font-family: sans-serif;">
+      <strong>Note:</strong> This article was originally published on <a href="https://www.byteportal.tech/blogs/remotion/" target="_blank" rel="noopener">BytePortal</a>.
+    </div>
+    
+
+        <p>The design is finished in React, and someone asks for a video version. You rebuild the same layout by hand in a timeline app, and by the time it ships the design has changed twice.</p>
+
+        <p><strong>Remotion</strong> takes the other path: the video is a React component. You render it, frame by frame, into an MP4.</p>
+
+        <div id="quick-answer" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin:24px 0; font-family:sans-serif;">
+          <p class="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <span style="display:inline-block; font-size:18px; color:#059669; margin-right:6px; vertical-align:middle;">✔</span>
+            Quick Summary (The Short Version)
+          </p>
+          <ul class="mt-3 space-y-2 font-sans text-sm text-stone-700 dark:text-stone-300">
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it is:</strong> a React framework that turns components into frame-accurate video. Headless Chrome paints each frame, FFmpeg encodes them into an MP4.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it does for you:</strong> reuse your components and data, then render one clip or ten thousand with one command. The same composition can run as a live player in your app.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it costs:</strong> free for individuals and companies of up to 3 people; bigger teams pay. It is also a renderer, not a video editor for footage you shot.</span>
+            </li>
+          </ul>
+        </div>
+
+        <p class="text-sm text-stone-500 dark:text-stone-400">Hands-on: I scaffolded the blank template and rendered a 2-second clip on Remotion 4.0.548.</p>
+
+        <h2>What is Remotion, really?</h2>
+        <p>Remotion is a renderer, not a screen recorder. Every frame is a fresh React render at a specific point in time.</p>
+
+        <p>You ask for the frame number with <code>useCurrentFrame()</code>. Remotion screenshots that frame in headless Chrome, moves to the next, and FFmpeg stitches the result into a video.</p>
+
+        <p>That design makes the output deterministic. A slow laptop and a fast server produce the same frame 47, with no dropped frames.</p>
+
+        <p>Think of a flipbook: you design one page, and the number in the corner decides what the page shows.</p>
+
+        <figure class="my-8">
+          <img src="https://www.byteportal.tech/assets/images/2026/remotion/remotion-studio-timeline.png" alt="Remotion Studio showing a van animation preview above a timeline with video, audio and layer tracks"
+               width="1600" height="966" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-800">
+          <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">Remotion Studio: the preview, props panel and timeline all read from the same React component. Image: <a href="https://www.remotion.dev/docs/studio" class="underline underline-offset-2">Remotion docs</a>.</figcaption>
+        </figure>
+
+        <h2>How do you make your first video?</h2>
+        <p>Scaffold a project, write one component, render it. The blank template is the smallest starting point:</p>
+
+        <pre><code class="language-bash">npx create-video@latest --yes --blank my-video
+cd my-video
+npm run dev</code></pre>
+
+        <p><code>npm run dev</code> starts Remotion Studio on port 3000. It is a preview, not a separate editor: changes write back to the React code.</p>
+
+        <p>A composition is a component with a size, frame rate and duration. Here is a complete two-second video:</p>
+
+        <pre><code class="language-ts">import {
+  AbsoluteFill,
+  Composition,
+  interpolate,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+
+export const MyComposition = () => (
+  &lt;Composition
+    id="HelloWorld"
+    component={HelloWorld}
+    durationInFrames={60}
+    fps={30}
+    width={640}
+    height={360}
+  /&gt;
+);
+
+export const HelloWorld: React.FC = () => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const opacity = interpolate(frame, [0, fps], [0, 1], {extrapolateRight: "clamp"});
+
+  return (
+    &lt;AbsoluteFill
+      style={{
+        backgroundColor: "#0c0a09",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    &gt;
+      &lt;h1 style={{color: "white", fontSize: 56, opacity}}&gt;Hello from React&lt;/h1&gt;
+    &lt;/AbsoluteFill&gt;
+  );
+};</code></pre>
+
+        <p>Now render it:</p>
+
+        <pre><code class="language-bash">npx remotion render HelloWorld out/hello.mp4</code></pre>
+
+        <p>On my machine, with Remotion 4.0.548, that ends with:</p>
+
+        <pre><code class="language-text">Rendered 60/60
+Encoded 60/60
++ out/hello.mp4 9.1 kB</code></pre>
+
+        <p>That is two seconds of 640×360 video in one command. I kept it small on purpose: the first render should be cheap.</p>
+
+        <h2>Why put video in React at all?</h2>
+        <p>Because the hard part of video is usually not the animation. It is the data.</p>
+
+        <p>Say you need 500 product clips with different names, prices and photos. A timeline app means 500 manual exports. Remotion means one composition plus 500 JSON files, passed in with <code>--props</code>.</p>
+
+        <p>Your buttons, type scale and dark mode are already React and CSS, so the clip looks like the product, not an imitation. The project lives in git, too: a colour change is a one-line diff a reviewer can read.</p>
+
+        <p>If you use <a href="https://www.byteportal.tech/blogs/opencode/">OpenCode</a> or another coding agent, the loop gets short: describe the scene, let the agent edit the TSX, hit render. Same fast feedback as running <a href="https://www.byteportal.tech/blogs/aws-emulator/">AWS locally instead of deploying</a>.</p>
+
+        <figure class="my-8">
+          <img src="https://www.byteportal.tech/assets/images/2026/remotion/remotion-studio-captions.png" alt="Remotion Studio preview of a countryside video with captions, above a timeline of video, audio and caption tracks"
+               width="1000" height="549" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-800">
+          <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">Captions, video and audio on one timeline, with every edit mapped back to code. Image: <a href="https://www.remotion.dev/docs/your-first-video" class="underline underline-offset-2">Remotion docs</a>.</figcaption>
+        </figure>
+
+        <h2>What breaks, and who should skip it?</h2>
+        <p>The edges are sharp:</p>
+
+        <ul>
+          <li><strong>The licence has a headcount.</strong> Free for individuals and companies of up to 3 people. Bigger teams pay from $0.01 per render ($100/month minimum) or $25/month per seat.</li>
+          <li><strong>Rendering is real work.</strong> A 60-frame test is instant. A 4K, five-minute video with effects is not; Chrome and FFmpeg need real CPU, RAM and disk.</li>
+          <li><strong>The platform list is short.</strong> macOS 15 or later, Node 20.19+ for the current blank template, and Linux with glibc 2.35+. Alpine and NixOS are unsupported.</li>
+          <li><strong>CSS transitions flicker.</strong> Animation must be driven by <code>useCurrentFrame()</code>, because the renderer jumps between frames instead of playing them in real time.</li>
+          <li><strong>It is not an editor for footage.</strong> You can place and cut clips, but trimming a documentary still needs a timeline app.</li>
+        </ul>
+
+        <h2>Remotion vs After Effects vs FFmpeg</h2>
+        <p>Pick by the shape of the job, not by which tool looks more powerful.</p>
+
+        <div class="not-prose my-6 overflow-x-auto">
+          <table style="width:100%; border-collapse:collapse; margin:24px 0; font-family:sans-serif; font-size:14px; border:1px solid #e2e8f0;">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Option</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Best for</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Weak spot</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Remotion</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Templated, data-driven, bulk video</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">You write code; licence above 3 people</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">After Effects</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Hand-crafted motion graphics</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Manual, slow to produce 500 variants</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">FFmpeg</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Cutting, converting, simple overlays</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Complex motion means long filter graphs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is Remotion free?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Free for individuals and companies of up to 3 people, including commercial use. Larger teams pay from $0.01 per render ($100/month minimum) or $25/month per seat.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Do I need After Effects to use Remotion?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">No. Remotion videos are React components styled with CSS, so you need React and CSS, not a timeline app. After Effects only helps if you want to import pre-made motion graphics as assets.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Can Remotion render videos on a server?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes. The CLI runs on a server, and Remotion also offers a Node.js API, Lambda on AWS, and GitHub Actions. Linux needs glibc 2.35 or later.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Does Remotion work with Next.js?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes. There are Next.js and React Router templates, and the Player embeds in any React app to preview a composition.</p>
+          </div>
+        </div>
+
+        <h2>The takeaway</h2>
+        <p>If your product is React, video becomes another output of the same code. That holds until your team passes three people or your job is editing someone else's footage.</p>
+
+        <p>Try one small thing this week: scaffold the blank template, animate a title for two seconds, and render it. If the file appears without a timeline app, you have a new default for product clips.</p>
+
+        <p>Links: <a href="https://www.remotion.dev/docs">the documentation</a>, <a href="https://www.remotion.dev/docs/pricing">licence and pricing</a>, <a href="https://github.com/remotion-dev/remotion">the source on GitHub</a>.</p>
+      ]]></content>
+    <author>
+      <name>Byte Portal</name>
+    </author>
+  </entry>
+</feed>
