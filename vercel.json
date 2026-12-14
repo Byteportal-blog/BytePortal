@@ -14,6 +14,21 @@
       "permanent": false
     },
     {
+      "source": "/meta-outage-december-2026",
+      "destination": "/blogs/meta-outage-december-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/meta-outage-december-2026/",
+      "destination": "/blogs/meta-outage-december-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/meta-outage-december-2026/:path+",
+      "destination": "/blogs/meta-outage-december-2026/:path+",
+      "statusCode": 301
+    },
+    {
       "source": "/rscode-vs-vscode",
       "destination": "/blogs/rscode-vs-vscode/",
       "statusCode": 301

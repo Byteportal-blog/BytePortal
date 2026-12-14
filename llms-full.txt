@@ -5,6 +5,29 @@
 ---
 
 
+# Article: WhatsApp, Instagram, Facebook Down in Meta Outage Today
+
+- URL: https://www.byteportal.tech/blogs/meta-outage-december-2026/
+- Published: 2026-12-14
+- Author: Byte Portal
+- Tags: Meta Outage, WhatsApp, Instagram, Facebook
+
+## Summary
+On Monday 14 December 2026, Meta's consumer apps (WhatsApp, Instagram, Facebook, Messenger, Threads, and Muse AI) were disrupted across multiple countries including India, the US, the UK, Spain, Indonesia, and Australia, while Meta's business status page (metastatus.com) listed "high disruptions" for Facebook Ads Manager, Marketing API, and parts of the WhatsApp Business Platform. News-first summary compiled from BBC live coverage, CNBC, Reuters (via NBC), and Meta's status incidents; cause was unconfirmed at publication and no report had evidence of a cyberattack.
+
+## Key Takeaways
+1. **Timeline (UTC):** Ads incidents started 03:50 UTC (09:20 IST; 10:50 p.m. ET Dec 13); WhatsApp Business faults from 05:00 UTC and Cloud API from 05:24 UTC; Ads Reporting resolved 06:54 UTC; WhatsApp Business incidents resolved 07:07–07:15 UTC. Consumer recovery was gradual and uneven by region.
+2. **Symptoms by app:** WhatsApp photos/videos/documents/voice notes failed with text intermittent and some calls stuck; Instagram feeds showed "Something went wrong" with uploads/logins failing; Facebook feeds failed to load with posting disabled and some users logged out; Threads and Muse AI timed out.
+3. **Scale indicators:** Downdetector counted 32,900 Instagram reports in the US at 11:36 p.m. ET easing to 25,800 by 12:32 a.m. ET (Reuters); consumer status page said "no known issues" while the business dashboard showed high disruptions, and ads delivery was listed as unaffected.
+4. **Cause and guidance:** Meta acknowledged the issue and said engineers were restoring service, but named no root cause; a separate Azure outage earlier that morning disrupted IndiGo flights with no confirmed link. Users were advised not to uninstall apps or clear data, since the fault was server-side.
+
+## Limitations
+- **Cause unconfirmed:** No official root-cause statement at publication; shared-backend failure is analyst inference from simultaneous multi-app symptoms.
+- **Reports vary by time and region:** Downdetector counts depend on geography and timestamp, and some users reported services working normally.
+- **Recovery is gradual:** Business incidents resolved by about 07:15 UTC does not guarantee every consumer user or region recovered at the same moment.
+
+---
+
 # Article: VS Code in Rust: RSCode vs VS Code and Zed Compared
 
 - URL: https://www.byteportal.tech/blogs/rscode-vs-vscode/
