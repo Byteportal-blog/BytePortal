@@ -1,0 +1,142 @@
+<div style="padding: 12px 16px; background: #f4f4f5; border-left: 4px solid #18181b; margin-bottom: 24px; font-family: sans-serif;">
+      <strong>Note:</strong> This article was originally published on <a href="https://www.byteportal.tech/blogs/rscode-vs-vscode/" target="_blank" rel="noopener">BytePortal</a>.
+    </div>
+    
+
+        <p>You open a big repo in VS Code, then wait for it to settle. <a href="https://rscode.app/">RSCode</a> cuts that wait: VS Code 1.150.0 rebuilt in native Rust, ready in 1.9 s instead of 12.6 on the project's test. Same editor and keybindings, far less weight — minus Microsoft's cloud bits.</p>
+
+        <!-- Quick Summary Box -->
+        <div id="quick-answer" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin:24px 0; font-family:sans-serif;">
+          <p class="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <span style="display:inline-block; font-size:18px; color:#059669; margin-right:6px; vertical-align:middle;">✔</span>
+            Quick Summary (The Short Version)
+          </p>
+          <ul class="mt-3 space-y-2 font-sans text-sm text-stone-700 dark:text-stone-300">
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What is it?</strong> VS Code 1.150.0 rebuilt in native Rust on GPUI. Extensions still run in VS Code's own host, on Bun, from Open VSX.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What do you get?</strong> Ready in 1.9 s vs 12.6 s, peak footprint 199 MiB vs 1153 MiB. All 442 covered parts match upstream 1:1.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>Where does it stop?</strong> No AI features, Microsoft services, telemetry, or remote tunnels, by design. Linux is a preview.</span>
+            </li>
+          </ul>
+        </div>
+
+        <h2>What is RSCode, really?</h2>
+        <p>RSCode is not a fork. It is a port: workbench, editor, and services rewritten in Rust on <a href="https://www.gpui.rs">GPUI</a>, a GPU-accelerated UI framework. VS Code stays a plain 1.150.0 checkout the build reads, never edits.</p>
+        <p>Extensions run unchanged in VS Code's own extension host, on <a href="https://bun.sh">Bun</a> instead of Electron's Node. No Rust rewrite needed. The port claims 633 of 633 work items done; a part is one upstream folder, and 442 of 442 covered parts match 1:1. Another 156 are out on purpose — that list is the whole trade.</p>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/rscode-vs-vscode/official-homepage-screenshot.jpg"
+               alt="RSCode with the VS Code source open in dark theme, showing Explorer, range.ts, and the minimap"
+               width="1200" height="658" loading="lazy" decoding="async">
+          <figcaption>RSCode opening the VS Code source, from the official site. The layout is deliberately familiar. Image: <a href="https://rscode.app/">RSCode</a> (Apache-2.0).</figcaption>
+        </figure>
+
+        <h2>How fast is it, honestly?</h2>
+        <p>On the official benchmark, RSCode is ready in 1.9 seconds where VS Code needs 12.6, and it peaks at 199 MiB against 1153 MiB. This post is docs-first: these are the project's published numbers, not timings from my machine.</p>
+        <p>Method: VS Code 1.148.0 source (21,627 files), warm caches, median of 5 runs, Mac Studio M1 Max (32 GB, macOS 27) busy with other jobs. Absolute times ran slow for all three. The gaps still stand:</p>
+
+        <div class="not-prose my-6 overflow-x-auto">
+          <table style="width:100%; border-collapse:collapse; margin:24px 0; font-family:sans-serif; font-size:14px; border:1px solid #e2e8f0;">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Measure</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">RSCode</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">VS Code 1.150.0</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Zed 1.32.0</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-stone-200 dark:border-stone-800"><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Window with folder</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">0.83 s</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">1.10 s</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">1.07 s</td></tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800"><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Ready (CPU settled)</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><strong>1.9 s</strong></td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">12.6 s</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">2.7 s</td></tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800"><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Peak memory (footprint)</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><strong>199 MiB</strong></td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">1153 MiB</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">326 MiB</td></tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800"><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Memory at 90 s</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">176 MiB</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">747 MiB</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">185 MiB</td></tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800"><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">CPU time until ready</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">1.3 s</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">10.0 s</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">3.2 s</td></tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800"><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Idle CPU, 60–90 s</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">0.0% of a core</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">0.3%</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">0.4%</td></tr>
+              <tr><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Quit</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">0.14 s</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">0.98 s</td><td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">0.35 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/rscode-vs-vscode/benchmark-chart.png"
+               alt="Bar chart comparing ready time and peak memory for RSCode, VS Code, and Zed from the official benchmark"
+               width="1200" height="680" loading="lazy" decoding="async">
+          <figcaption>Redrawn from RSCode's <a href="https://github.com/rokartur/rscode/blob/main/port/results/benchmark.md">official benchmark</a>. Window time is close; ready time is not.</figcaption>
+        </figure>
+
+        <p>Window time is close (0.83 s vs 1.10 s). After that, VS Code burns CPU for seconds; RSCode settles at once. It beats VS Code by deleting Electron, not by adding features.</p>
+
+        <h2>Will your extensions and settings work?</h2>
+        <p>Mostly, yes: same look, keyboard, mouse, settings, and extension API, plus settings import from VS Code. Extensions come from <a href="https://open-vsx.org/">Open VSX</a>, not Microsoft's Marketplace. Check your essential extensions there before you switch.</p>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/rscode-vs-vscode/editor-screenshot.jpg"
+               alt="RSCode 1.150.0 with the expanded VS Code editor folder tree and range.ts open in dark theme"
+               width="1200" height="900" loading="lazy" decoding="async">
+          <figcaption>The GitHub README screenshot: VS Code 1.150.0 source open, status bar reading 1.150.0. Image: <a href="https://github.com/rokartur/rscode">RSCode on GitHub</a> (Apache-2.0).</figcaption>
+        </figure>
+
+        <p>One quiet gap: translation. Only 1534 of 3162 UI strings (48%) use the display language; the rest shows English.</p>
+        <p>If you left VS Code for an AI editor, read <a href="https://www.byteportal.tech/blogs/cursor-vs-windsurf/">Cursor vs Windsurf</a> first. RSCode drops built-in AI, so pair it with a terminal agent like <a href="https://www.byteportal.tech/blogs/opencode/">OpenCode</a>.</p>
+
+        <h2>How do you install it?</h2>
+        <p>macOS is easy: <code>darwin-arm64</code> or <code>darwin-x64</code>, signed, notarized, self-updating. Linux is a preview; Windows a pre-release. Fastest Linux taste is Nix:</p>
+
+        <pre><code class="language-bash"># Nix (Linux): run it without installing
+nix run github:rokartur/rscode
+
+# Ubuntu 24.04 / Debian 13: system libraries the preview needs
+sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0t64 libssl3t64</code></pre>
+
+        <ul>
+          <li><strong>Linux:</strong> <code>linux-x64</code> and <code>linux-arm64</code> as <code>.tar.gz</code> or AppImage. Needs glibc 2.39 or newer. Webviews work in X11 sessions only, and there is no self-update.</li>
+          <li><strong>Windows:</strong> <code>x64</code> and <code>arm64</code> per-user setup or zip. The installers are unsigned, so SmartScreen warns on first run. Setup adds <code>rscode</code> to PATH.</li>
+          <li><strong>From source:</strong> Rust, Bun 1.4.5, Node 24, Zig 0.17. See the <a href="https://github.com/rokartur/rscode#build">README build steps</a>.</li>
+        </ul>
+
+        <h2>What is left out, and who should skip it?</h2>
+        <p>The honest list is short and deliberate. Skip RSCode if any of these matter to you:</p>
+        <ul>
+          <li><strong>AI features:</strong> left out by decision. No Copilot-style completion baked in.</li>
+          <li><strong>Microsoft services and telemetry:</strong> out. That includes the services some extensions quietly expect.</li>
+          <li><strong>Remote and tunnels:</strong> out. SSH-centric workflows stay on real VS Code.</li>
+          <li><strong>Electron layers:</strong> replaced — the point. Linux webviews are X11-only for now.</li>
+          <li><strong>Freshness:</strong> it tracks VS Code 1.150.0. How cleanly future releases port is open — watch the <a href="https://github.com/rokartur/rscode/blob/main/port/ledger.md">ledger</a>.</li>
+        </ul>
+        <p>Zed users: stay put unless you miss VS Code extensions or settings. Zed is already close (2.7 s, 326 MiB). RSCode wins the benchmark; Zed wins if you never wanted VS Code's surface.</p>
+        <p>Unusual footnote: AI agents wrote the port in 1,997 sessions for $10,434 in model costs, per the project's own accounting.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is RSCode free?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes. Apache-2.0 port by Artur Rok, derived from VS Code (MIT), downloads on GitHub Releases. macOS is signed; Windows is not.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is RSCode a fork of VS Code?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">No. The repo holds the port only; VS Code is a plain checkout the build reads and never edits. Extensions run in VS Code's host on Bun.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Does RSCode work on Linux and Windows?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes, with caveats. Linux preview: glibc 2.39+, X11-only webviews, no self-update. Windows: unsigned, so SmartScreen warns once.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Should I replace Zed with RSCode?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Only if you need VS Code's extensions or settings. RSCode edges Zed (1.9 s vs 2.7 s ready; 199 vs 326 MiB), but Zed is cleaner if you do not miss VS Code.</p>
+          </div>
+        </div>
+
+        <h2>Takeaway</h2>
+        <p>If VS Code's startup is your daily tax, give RSCode one week on your biggest repo — macOS first. Download it, import settings, and check your extensions on Open VSX and ready time on the repo that hurts most.</p>
+        <ul>
+          <li><a href="https://rscode.app/">RSCode official site</a> — benchmark, coverage table, downloads</li>
+          <li><a href="https://github.com/rokartur/rscode">RSCode on GitHub</a> — README, releases, Apache-2.0 licence</li>
+          <li><a href="https://github.com/rokartur/rscode/blob/main/port/results/benchmark.md">Official benchmark method and raw samples</a></li>
+        </ul>
