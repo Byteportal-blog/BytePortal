@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+
+  <!-- Google Tag Manager (Non-blocking) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    function initGTM() {
+      if (window._gtmLoaded) return;
+      window._gtmLoaded = true;
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5Q72V9MT';
+      document.head.appendChild(s);
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(initGTM, 1500);
+    } else {
+      window.addEventListener('load', function() { setTimeout(initGTM, 1500); });
+      ['scroll', 'keydown', 'pointerdown', 'touchstart'].forEach(function(e) {
+        window.addEventListener(e, initGTM, { once: true, passive: true });
+      });
+    }
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zn0ftvuapl");
+  </script>
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-8940675546180095">
+
+  <!-- Robots: Prevent indexing of template files (change to index, follow when publishing post) -->
+  <meta name="robots" content="index, follow">
+
+  <!-- SEO: Search Intent Focused Title (50-60 chars, front-load keywords, no brand prefix) -->
+  <title>VS Code in Rust: RSCode vs VS Code and Zed Compared</title>
+
+  <!-- Meta Description (140-160 chars: Problem + Tools + Outcome) -->
+  <meta name="description" content="RSCode rebuilds VS Code 1.150.0 in Rust on GPUI: 1.9s ready vs 12.6s, 199 MiB vs 1153 MiB. See extensions, downloads, Linux and Windows limits.">
+  <meta name="author" content="Byte Portal">
+  <link rel="canonical" href="https://www.byteportal.tech/blogs/rscode-vs-vscode/">
+  <link rel="alternate" type="application/rss+xml" title="byteportal.tech" href="/feed.xml">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="VS Code in Rust: RSCode vs VS Code and Zed Compared">
+  <meta property="og:description" content="RSCode rebuilds VS Code 1.150.0 in Rust on GPUI: 1.9s ready vs 12.6s, 199 MiB vs 1153 MiB. See extensions, downloads, Linux and Windows limits.">
+  <meta property="og:url" content="https://www.byteportal.tech/blogs/rscode-vs-vscode/">
+  <meta property="og:site_name" content="byteportal.tech">
+  <meta property="og:image" content="https://www.byteportal.tech/assets/images/2026/rscode-vs-vscode/rscode-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RSCode editor with the VS Code 1.150.0 source open in dark theme, showing Explorer, range.ts file, and minimap">
+  <meta property="article:published_time" content="2026-12-14">
+    <meta property="article:tag" content="RSCode">
+  <meta property="article:tag" content="Rust">
+  <meta property="article:tag" content="VS Code">
+  <meta property="article:tag" content="Code Editor">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VS Code in Rust: RSCode vs VS Code and Zed Compared">
+  <meta name="twitter:description" content="RSCode rebuilds VS Code 1.150.0 in Rust on GPUI: 1.9s ready vs 12.6s, 199 MiB vs 1153 MiB. See extensions, downloads, Linux and Windows limits.">
+  <meta name="twitter:image" content="https://www.byteportal.tech/assets/images/2026/rscode-vs-vscode/rscode-og.jpg">
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "VS Code in Rust: RSCode vs VS Code and Zed Compared",
+    "description": "RSCode rebuilds VS Code 1.150.0 in Rust on GPUI: 1.9s ready vs 12.6s, 199 MiB vs 1153 MiB. See extensions, downloads, Linux and Windows limits.",
+    "keywords": ["RSCode", "Rust", "VS Code", "Code Editor", "Zed"],
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": ["#quick-answer", "h1"]
+    },
+    "image": "https://www.byteportal.tech/assets/images/2026/rscode-vs-vscode/rscode-og.jpg",
+    "datePublished": "2026-11-14",
+    "dateModified": "2026-11-14",
+    "author": {
+      "@type": "Person",
+      "name": "Byte Portal",
+      "url": "https://www.byteportal.tech/about/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "byteportal.tech",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.byteportal.tech/assets/Byte-Portal-Logo.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.byteportal.tech/blogs/rscode-vs-vscode/"
+    }
+  }
+  </script>
+
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+
+  <!-- Light is the default. A saved dark choice is applied before paint, no flash. -->
+  <script>
+    if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+  </script>
+
+  <link rel="preload" href="../../assets/css/site.min.css" as="style">
+  <link rel="stylesheet" href="../../assets/css/site.min.css">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github-dark.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github-dark.min.css"></noscript>
+</head>
+
+<body class="flex min-h-screen flex-col bg-white text-stone-800 antialiased dark:bg-stone-950 dark:text-stone-200">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-4 focus:rounded focus:bg-stone-900 focus:px-3 focus:py-2 focus:font-sans focus:text-sm focus:text-white">Skip to content</a>
+
+  <header class="border-b border-stone-200 dark:border-stone-800">
+    <nav class="mx-auto flex max-w-3xl items-center justify-between px-4 py-4 font-sans text-sm" aria-label="Main">
+      <a href="/" aria-label="byteportal.tech - home" class="inline-flex rounded bg-white px-1.5 py-1">
+        <img src="../../assets/Byte-Portal-Logo.svg" alt="byteportal.tech" width="1337" height="317" class="h-10 sm:h-11 w-auto" fetchpriority="high">
+      </a>
+
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
+        class="grid h-11 w-11 place-items-center rounded-full border border-stone-200 text-stone-600 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900 dark:border-stone-700 dark:text-stone-400 dark:hover:text-white dark:focus-visible:outline-white">
+        <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+        </svg>
+        <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="mx-auto w-full max-w-3xl flex-1 px-4 pt-5 pb-12 sm:pt-8 sm:pb-16">
+    <a href="/" class="font-sans text-sm text-stone-500 hover:text-stone-900 dark:hover:text-white">&larr; All posts</a>
+
+    <article class="mt-4 sm:mt-6">
+      <header>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">RSCode</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Rust</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">VS Code</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Code Editor</span>
+        </div>
+        <h1 class="mt-2.5 text-2xl font-bold leading-snug tracking-tight text-stone-900 sm:text-3xl dark:text-white">VS Code in Rust: RSCode vs VS Code and Zed Compared</h1>
+        <p class="mt-2 font-sans text-sm text-stone-500">
+          <time datetime="2026-12-14">14 December 2026</time> · 5 min read
+        </p>
+      </header>
+
+      <div class="prose prose-stone mt-6 sm:mt-8 max-w-none text-left dark:prose-invert">
+        <p>You open a big repo in VS Code, then wait for it to settle. <a href="https://rscode.app/">RSCode</a> cuts that wait: VS Code 1.150.0 rebuilt in native Rust, ready in 1.9 s instead of 12.6 on the project's test. Same editor and keybindings, far less weight — minus Microsoft's cloud bits.</p>
+
+        <!-- Quick Summary Box -->
+        <div id="quick-answer" class="not-prose my-6 rounded-xl border border-stone-200 bg-stone-50 p-4 sm:p-5 dark:border-stone-800 dark:bg-stone-900/60">
+          <p class="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <svg class="h-4 w-4 text-emerald-600 dark:text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+            </svg>
+            Quick Summary (The Short Version)
+          </p>
+          <ul class="mt-3 space-y-2 font-sans text-sm text-stone-700 dark:text-stone-300">
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What is it?</strong> VS Code 1.150.0 rebuilt in native Rust on GPUI. Extensions still run in VS Code's own host, on Bun, from Open VSX.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What do you get?</strong> Ready in 1.9 s vs 12.6 s, peak footprint 199 MiB vs 1153 MiB. All 442 covered parts match upstream 1:1.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>Where does it stop?</strong> No AI features, Microsoft services, telemetry, or remote tunnels, by design. Linux is a preview.</span>
+            </li>
+          </ul>
+        </div>
+
+        <h2>What is RSCode, really?</h2>
+        <p>RSCode is not a fork. It is a port: workbench, editor, and services rewritten in Rust on <a href="https://www.gpui.rs">GPUI</a>, a GPU-accelerated UI framework. VS Code stays a plain 1.150.0 checkout the build reads, never edits.</p>
+        <p>Extensions run unchanged in VS Code's own extension host, on <a href="https://bun.sh">Bun</a> instead of Electron's Node. No Rust rewrite needed. The port claims 633 of 633 work items done; a part is one upstream folder, and 442 of 442 covered parts match 1:1. Another 156 are out on purpose — that list is the whole trade.</p>
+
+        <figure>
+          <img src="../../assets/images/2026/rscode-vs-vscode/official-homepage-screenshot.jpg"
+               alt="RSCode with the VS Code source open in dark theme, showing Explorer, range.ts, and the minimap"
+               width="1200" height="658" loading="lazy" decoding="async">
+          <figcaption>RSCode opening the VS Code source, from the official site. The layout is deliberately familiar. Image: <a href="https://rscode.app/">RSCode</a> (Apache-2.0).</figcaption>
+        </figure>
+
+        <h2>How fast is it, honestly?</h2>
+        <p>On the official benchmark, RSCode is ready in 1.9 seconds where VS Code needs 12.6, and it peaks at 199 MiB against 1153 MiB. This post is docs-first: these are the project's published numbers, not timings from my machine.</p>
+        <p>Method: VS Code 1.148.0 source (21,627 files), warm caches, median of 5 runs, Mac Studio M1 Max (32 GB, macOS 27) busy with other jobs. Absolute times ran slow for all three. The gaps still stand:</p>
+
+        <div class="not-prose my-6 overflow-x-auto">
+          <table class="w-full border-collapse text-left font-sans text-sm">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <th class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Measure</th>
+                <th class="py-2 px-3 font-semibold text-stone-900 dark:text-white">RSCode</th>
+                <th class="py-2 px-3 font-semibold text-stone-900 dark:text-white">VS Code 1.150.0</th>
+                <th class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Zed 1.32.0</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-stone-200 dark:border-stone-800"><td class="py-2 px-3">Window with folder</td><td class="py-2 px-3">0.83 s</td><td class="py-2 px-3">1.10 s</td><td class="py-2 px-3">1.07 s</td></tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800"><td class="py-2 px-3">Ready (CPU settled)</td><td class="py-2 px-3"><strong>1.9 s</strong></td><td class="py-2 px-3">12.6 s</td><td class="py-2 px-3">2.7 s</td></tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800"><td class="py-2 px-3">Peak memory (footprint)</td><td class="py-2 px-3"><strong>199 MiB</strong></td><td class="py-2 px-3">1153 MiB</td><td class="py-2 px-3">326 MiB</td></tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800"><td class="py-2 px-3">Memory at 90 s</td><td class="py-2 px-3">176 MiB</td><td class="py-2 px-3">747 MiB</td><td class="py-2 px-3">185 MiB</td></tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800"><td class="py-2 px-3">CPU time until ready</td><td class="py-2 px-3">1.3 s</td><td class="py-2 px-3">10.0 s</td><td class="py-2 px-3">3.2 s</td></tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800"><td class="py-2 px-3">Idle CPU, 60–90 s</td><td class="py-2 px-3">0.0% of a core</td><td class="py-2 px-3">0.3%</td><td class="py-2 px-3">0.4%</td></tr>
+              <tr><td class="py-2 px-3">Quit</td><td class="py-2 px-3">0.14 s</td><td class="py-2 px-3">0.98 s</td><td class="py-2 px-3">0.35 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure>
+          <img src="../../assets/images/2026/rscode-vs-vscode/benchmark-chart.png"
+               alt="Bar chart comparing ready time and peak memory for RSCode, VS Code, and Zed from the official benchmark"
+               width="1200" height="680" loading="lazy" decoding="async">
+          <figcaption>Redrawn from RSCode's <a href="https://github.com/rokartur/rscode/blob/main/port/results/benchmark.md">official benchmark</a>. Window time is close; ready time is not.</figcaption>
+        </figure>
+
+        <p>Window time is close (0.83 s vs 1.10 s). After that, VS Code burns CPU for seconds; RSCode settles at once. It beats VS Code by deleting Electron, not by adding features.</p>
+
+        <h2>Will your extensions and settings work?</h2>
+        <p>Mostly, yes: same look, keyboard, mouse, settings, and extension API, plus settings import from VS Code. Extensions come from <a href="https://open-vsx.org/">Open VSX</a>, not Microsoft's Marketplace. Check your essential extensions there before you switch.</p>
+
+        <figure>
+          <img src="../../assets/images/2026/rscode-vs-vscode/editor-screenshot.jpg"
+               alt="RSCode 1.150.0 with the expanded VS Code editor folder tree and range.ts open in dark theme"
+               width="1200" height="900" loading="lazy" decoding="async">
+          <figcaption>The GitHub README screenshot: VS Code 1.150.0 source open, status bar reading 1.150.0. Image: <a href="https://github.com/rokartur/rscode">RSCode on GitHub</a> (Apache-2.0).</figcaption>
+        </figure>
+
+        <p>One quiet gap: translation. Only 1534 of 3162 UI strings (48%) use the display language; the rest shows English.</p>
+        <p>If you left VS Code for an AI editor, read <a href="../cursor-vs-windsurf/">Cursor vs Windsurf</a> first. RSCode drops built-in AI, so pair it with a terminal agent like <a href="../opencode/">OpenCode</a>.</p>
+
+        <h2>How do you install it?</h2>
+        <p>macOS is easy: <code>darwin-arm64</code> or <code>darwin-x64</code>, signed, notarized, self-updating. Linux is a preview; Windows a pre-release. Fastest Linux taste is Nix:</p>
+
+        <pre><code class="language-bash"># Nix (Linux): run it without installing
+nix run github:rokartur/rscode
+
+# Ubuntu 24.04 / Debian 13: system libraries the preview needs
+sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0t64 libssl3t64</code></pre>
+
+        <ul>
+          <li><strong>Linux:</strong> <code>linux-x64</code> and <code>linux-arm64</code> as <code>.tar.gz</code> or AppImage. Needs glibc 2.39 or newer. Webviews work in X11 sessions only, and there is no self-update.</li>
+          <li><strong>Windows:</strong> <code>x64</code> and <code>arm64</code> per-user setup or zip. The installers are unsigned, so SmartScreen warns on first run. Setup adds <code>rscode</code> to PATH.</li>
+          <li><strong>From source:</strong> Rust, Bun 1.4.5, Node 24, Zig 0.17. See the <a href="https://github.com/rokartur/rscode#build">README build steps</a>.</li>
+        </ul>
+
+        <h2>What is left out, and who should skip it?</h2>
+        <p>The honest list is short and deliberate. Skip RSCode if any of these matter to you:</p>
+        <ul>
+          <li><strong>AI features:</strong> left out by decision. No Copilot-style completion baked in.</li>
+          <li><strong>Microsoft services and telemetry:</strong> out. That includes the services some extensions quietly expect.</li>
+          <li><strong>Remote and tunnels:</strong> out. SSH-centric workflows stay on real VS Code.</li>
+          <li><strong>Electron layers:</strong> replaced — the point. Linux webviews are X11-only for now.</li>
+          <li><strong>Freshness:</strong> it tracks VS Code 1.150.0. How cleanly future releases port is open — watch the <a href="https://github.com/rokartur/rscode/blob/main/port/ledger.md">ledger</a>.</li>
+        </ul>
+        <p>Zed users: stay put unless you miss VS Code extensions or settings. Zed is already close (2.7 s, 326 MiB). RSCode wins the benchmark; Zed wins if you never wanted VS Code's surface.</p>
+        <p>Unusual footnote: AI agents wrote the port in 1,997 sessions for $10,434 in model costs, per the project's own accounting.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is RSCode free?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes. Apache-2.0 port by Artur Rok, derived from VS Code (MIT), downloads on GitHub Releases. macOS is signed; Windows is not.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is RSCode a fork of VS Code?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">No. The repo holds the port only; VS Code is a plain checkout the build reads and never edits. Extensions run in VS Code's host on Bun.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Does RSCode work on Linux and Windows?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes, with caveats. Linux preview: glibc 2.39+, X11-only webviews, no self-update. Windows: unsigned, so SmartScreen warns once.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Should I replace Zed with RSCode?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Only if you need VS Code's extensions or settings. RSCode edges Zed (1.9 s vs 2.7 s ready; 199 vs 326 MiB), but Zed is cleaner if you do not miss VS Code.</p>
+          </div>
+        </div>
+
+        <h2>Takeaway</h2>
+        <p>If VS Code's startup is your daily tax, give RSCode one week on your biggest repo — macOS first. Download it, import settings, and check your extensions on Open VSX and ready time on the repo that hurts most.</p>
+        <ul>
+          <li><a href="https://rscode.app/">RSCode official site</a> — benchmark, coverage table, downloads</li>
+          <li><a href="https://github.com/rokartur/rscode">RSCode on GitHub</a> — README, releases, Apache-2.0 licence</li>
+          <li><a href="https://github.com/rokartur/rscode/blob/main/port/results/benchmark.md">Official benchmark method and raw samples</a></li>
+        </ul>
+
+      </div>
+
+      <footer class="mt-10 border-t border-stone-200 pt-6 dark:border-stone-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-sans text-xs font-medium text-stone-500 dark:text-stone-400">Tagged:</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">RSCode</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Rust</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">VS Code</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Code Editor</span>
+        </div>
+        <!-- Image credits: fill in every third-party image, or delete this block if all images are original. -->
+        <p class="mt-4 font-sans text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+          <strong class="font-semibold text-stone-600 dark:text-stone-300">Image credits:</strong>
+          Homepage screenshot from <a href="https://rscode.app/" class="underline underline-offset-2 hover:text-stone-900 dark:hover:text-white">RSCode</a>;
+          editor screenshot from <a href="https://github.com/rokartur/rscode" class="underline underline-offset-2 hover:text-stone-900 dark:hover:text-white">RSCode on GitHub</a> (Apache-2.0). Benchmark chart drawn from RSCode's official benchmark data.
+        </p>
+      </footer>
+    </article>
+
+    <nav class="mt-12 border-t border-stone-200 pt-6 font-sans text-sm dark:border-stone-800" aria-label="Post navigation">
+      <a href="/" class="text-stone-500 hover:text-stone-900 dark:hover:text-white">&larr; Back to all posts</a>
+    </nav>
+  </main>
+
+  <footer class="border-t border-stone-200 py-6 text-center font-sans text-sm text-stone-500 dark:border-stone-800">
+    <p>© 2026 byteportal.tech · <a href="/about/" class="hover:text-stone-900 dark:hover:text-white">About</a> · <a href="/privacy/" class="hover:text-stone-900 dark:hover:text-white">Privacy</a> · <a href="/feed.xml" class="hover:text-stone-900 dark:hover:text-white">RSS Feed</a></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js" defer></script>
+  <script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

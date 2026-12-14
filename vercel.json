@@ -14,6 +14,21 @@
       "permanent": false
     },
     {
+      "source": "/rscode-vs-vscode",
+      "destination": "/blogs/rscode-vs-vscode/",
+      "statusCode": 301
+    },
+    {
+      "source": "/rscode-vs-vscode/",
+      "destination": "/blogs/rscode-vs-vscode/",
+      "statusCode": 301
+    },
+    {
+      "source": "/rscode-vs-vscode/:path+",
+      "destination": "/blogs/rscode-vs-vscode/:path+",
+      "statusCode": 301
+    },
+    {
       "source": "/remotion",
       "destination": "/blogs/remotion/",
       "statusCode": 301

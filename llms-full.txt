@@ -5,6 +5,31 @@
 ---
 
 
+# Article: VS Code in Rust: RSCode vs VS Code and Zed Compared
+
+- URL: https://www.byteportal.tech/blogs/rscode-vs-vscode/
+- Published: 2026-12-14
+- Author: Byte Portal
+- Tags: RSCode, Rust, VS Code, Code Editor
+
+## Summary
+RSCode is VS Code 1.150.0 rebuilt as a native app in Rust on GPUI, the GPU-accelerated UI framework, by Artur Rok under Apache-2.0 (derived from VS Code under MIT). It is a port, not a fork: the repository holds the port only, VS Code is a plain checkout of its release tag that the build reads and never edits, and extensions run unchanged in VS Code's own extension host on Bun, sourced from Open VSX. All 442 covered parts match upstream 1:1 (633 tracked work items); 156 parts are left out on purpose, including AI features, Microsoft services, telemetry, and remote/tunnels. Docs-first post using the project's official benchmark.
+
+## Key Takeaways
+1. **Ready time:** Opening the VS Code 1.148.0 source (21,627 files), warm caches, median of 5 runs on a loaded Mac Studio M1 Max: RSCode ready in 1.9 s vs VS Code 1.150.0 at 12.6 s and Zed 1.32.0 at 2.7 s; window time close at 0.83 s vs 1.10 s vs 1.07 s.
+2. **Memory:** Peak footprint 199 MiB vs 1153 MiB vs 326 MiB; 176 MiB at 90 s vs 747 MiB; CPU until ready 1.3 s vs 10.0 s; idle CPU 0.0% vs 0.3% vs 0.4% of a core; quit 0.14 s vs 0.98 s vs 0.35 s.
+3. **Downloads:** macOS darwin-arm64/x64 signed, notarized, self-updating; Linux x64/arm64 tar.gz/AppImage preview needing glibc 2.39+, WebKitGTK 4.1, GTK 3, OpenSSL 3, X11-only webviews, no self-update; Windows x64/arm64 unsigned pre-release (SmartScreen warns); Nix via `nix run github:rokartur/rscode`.
+4. **Extensions:** Unchanged VS Code extensions run in VS Code's host on Bun, from Open VSX (not Microsoft's Marketplace), with settings import; UI translation is only 1534/3162 strings (48%).
+
+## Limitations
+- **No AI features:** Left out by decision; pair with a terminal agent instead.
+- **No Microsoft services, telemetry, or remote/tunnels:** SSH-centric and cloud workflows stay on real VS Code.
+- **Linux is a preview:** glibc 2.39+ (Ubuntu 24.04/Debian 13), X11-only webviews, no self-update.
+- **Windows unsigned:** SmartScreen warns on first run; setup adds `rscode` to PATH.
+- **Freshness:** Tracks VS Code 1.150.0; clean porting of future releases is unproven and tracked in the project ledger.
+
+---
+
 # Article: Make Videos with React: Remotion Tutorial for Developers
 
 - URL: https://www.byteportal.tech/blogs/remotion/
