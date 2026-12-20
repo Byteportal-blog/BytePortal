@@ -239,6 +239,21 @@
       "statusCode": 301
     },
     {
+      "source": "/bun-compile",
+      "destination": "/blogs/bun-compile/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bun-compile/",
+      "destination": "/blogs/bun-compile/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bun-compile/:path+",
+      "destination": "/blogs/bun-compile/:path+",
+      "statusCode": 301
+    },
+    {
       "source": "/posts",
       "destination": "/",
       "statusCode": 301

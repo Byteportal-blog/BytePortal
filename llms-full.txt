@@ -5,6 +5,36 @@
 ---
 
 
+# Article: Compile TypeScript to a Single Binary with bun compile
+
+- URL: https://www.byteportal.tech/blogs/bun-compile/
+- Published: 2026-12-20
+- Author: Byte Portal
+- Tags: Bun, TypeScript, AOT Compilation, Standalone Executable
+
+## Summary
+`bun compile` in Bun 1.5 (released 18 December 2026) is short for `bun build --compile --aot`: it compiles TypeScript and npm packages to machine code at build time and attaches the result to a copy of the Bun runtime, producing one executable that runs on machines without Bun or Node. Hands-on with Bun 1.5.0 on Linux x64: a hello world compiles in about 420 ms to a 70.4 MB executable, or 19.4 MB with `--trim`; the JIT-bundled `bun build --compile` output is 154 MB. Bun's official benchmarks put compiled Hono at 9 ms startup (22 ms Bun JIT, 104 ms Node 26) and Express at 22 ms (78 ms JIT, 112 ms Node), with the caveat that warm JIT can beat AOT on untyped code (Express 11% slower, Fastify 20% slower after warm-up). Type errors stop the build, `import()` and `node:fs` reads are limited unless flagged, and `bun compile` only builds for the host platform; `bun build --compile --target` cross-compiles including musl targets.
+
+## Key Takeaways
+1. **One file, no runtime install:** the executable embeds your code, dependencies and the Bun runtime; `bun compile` adds AOT machine code for faster cold starts and lower memory.
+2. **The size is the runtime:** hello world is 70.4 MB, 19.4 MB with `--trim`, and 0.6 MB with `--no-compile-runtime` (which needs the same Bun version installed).
+3. **Not a drop-in for every app:** experimental compiler, host-only builds (use `bun build --compile --target` to cross-compile), type errors fail the build, and runtime-loaded code or files need `--aot-allow-code-from-disk` or `--asset`.
+
+## Limits
+- Cross-compilation needs `bun build --compile --target=...`; `bun compile` refuses with "bun compile can't cross-compile".
+- `FROM scratch` containers fail (needs libc, libm and the loader); Alpine needs a musl target.
+- OpenTelemetry auto-instrumentation and packages that patch built-ins can fail.
+- Warm throughput can be slower than Bun's JIT for untyped code, `eval` and `new Function`.
+
+## Frequently Asked Questions
+- **Q: What is the difference between bun compile and bun build --compile?**
+  A: `bun build --compile` bundles JavaScript into a copy of the Bun runtime (stable, JIT, cross-compiles). `bun compile` adds `--aot` to compile to machine code at build time.
+- **Q: Can a bun executable run on Alpine Linux?**
+  A: Yes, if built for musl, e.g. `bun build --compile --target=bun-linux-x64-musl`, or by running `bun compile` on the target platform.
+
+---
+
+
 # Article: WhatsApp, Instagram, Facebook Down in Meta Outage Today
 
 - URL: https://www.byteportal.tech/blogs/meta-outage-december-2026/
