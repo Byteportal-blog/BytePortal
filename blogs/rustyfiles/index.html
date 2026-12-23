@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+
+  <!-- Google Tag Manager (Non-blocking) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    function initGTM() {
+      if (window._gtmLoaded) return;
+      window._gtmLoaded = true;
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5Q72V9MT';
+      document.head.appendChild(s);
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(initGTM, 1500);
+    } else {
+      window.addEventListener('load', function() { setTimeout(initGTM, 1500); });
+      ['scroll', 'keydown', 'pointerdown', 'touchstart'].forEach(function(e) {
+        window.addEventListener(e, initGTM, { once: true, passive: true });
+      });
+    }
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zn0ftvuapl");
+  </script>
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-8940675546180095">
+
+  <!-- Robots -->
+  <meta name="robots" content="index, follow">
+
+  <!-- SEO: Search Intent Focused Title (50-60 chars, front-load keywords, no brand prefix) -->
+  <title>RustyFiles: Free File Explorer Alternative for Windows 11</title>
+
+  <!-- Meta Description (140-160 chars: Problem + Tools + Outcome) -->
+  <meta name="description" content="RustyFiles is a free, open-source File Explorer alternative in Rust for Windows 11 and macOS. It opens 100,000 files in 101 ms and previews with Space.">
+  <meta name="author" content="Byte Portal">
+  <link rel="canonical" href="https://www.byteportal.tech/blogs/rustyfiles/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RustyFiles: Free File Explorer Alternative for Windows 11">
+  <meta property="og:description" content="RustyFiles is a free, open-source File Explorer alternative in Rust for Windows 11 and macOS. It opens 100,000 files in 101 ms and previews with Space.">
+  <meta property="og:url" content="https://www.byteportal.tech/blogs/rustyfiles/">
+  <meta property="og:site_name" content="byteportal.tech">
+  <meta property="og:image" content="https://www.byteportal.tech/assets/images/2026/rustyfiles/rustyfiles-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RustyFiles official card reading a file manager for Windows that never freezes, next to its dark file manager window">
+  <meta property="article:published_time" content="2026-12-19">
+  <meta property="article:tag" content="RustyFiles">
+  <meta property="article:tag" content="Windows 11">
+  <meta property="article:tag" content="Rust">
+  <meta property="article:tag" content="File Manager">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RustyFiles: Free File Explorer Alternative for Windows 11">
+  <meta name="twitter:description" content="RustyFiles is a free, open-source File Explorer alternative in Rust for Windows 11 and macOS. It opens 100,000 files in 101 ms and previews with Space.">
+  <meta name="twitter:image" content="https://www.byteportal.tech/assets/images/2026/rustyfiles/rustyfiles-og.jpg">
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "RustyFiles: Free File Explorer Alternative for Windows 11",
+    "description": "RustyFiles is a free, open-source File Explorer alternative in Rust for Windows 11 and macOS. It opens 100,000 files in 101 ms and previews with Space.",
+    "keywords": ["RustyFiles", "Windows 11", "Rust", "File Manager", "File Explorer alternative"],
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": ["#quick-answer", "h1"]
+    },
+    "image": "https://www.byteportal.tech/assets/images/2026/rustyfiles/rustyfiles-og.jpg",
+    "datePublished": "2026-12-19",
+    "dateModified": "2026-12-19",
+    "author": {
+      "@type": "Person",
+      "name": "Byte Portal",
+      "url": "https://www.byteportal.tech/about/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "byteportal.tech",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.byteportal.tech/assets/Byte-Portal-Logo.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.byteportal.tech/blogs/rustyfiles/"
+    }
+  }
+  </script>
+
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0d0b" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+  <!-- Light is the default. A saved dark choice is applied before paint, no flash. -->
+  <script>
+    if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+  </script>
+
+  <link rel="preload" href="/assets/css/site.min.css" as="style">
+  <link rel="stylesheet" href="/assets/css/site.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="/assets/css/experience.css">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github-dark.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github-dark.min.css"></noscript>
+</head>
+
+<body class="bp flex min-h-screen flex-col bg-white text-stone-800 antialiased dark:bg-stone-950 dark:text-stone-200">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-4 focus:rounded focus:bg-stone-900 focus:px-3 focus:py-2 focus:font-sans focus:text-sm focus:text-white">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+      <a href="/" class="site-brand" aria-label="byteportal.tech - home">
+        <img src="/assets/Byte-Portal-Logo.svg" alt="byteportal.tech" width="1337" height="317" class="site-logo" fetchpriority="high">
+      </a>
+      <div class="site-nav-links">
+        <a href="/#post-feed">Articles</a>
+        <a href="/about/">About</a>
+      </div>
+      <div class="site-nav-actions">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="theme-toggle">
+          <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+          </svg>
+          <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="post-main flex-1">
+    <a href="/" class="font-sans text-sm text-stone-500 hover:text-stone-900 dark:hover:text-white">&larr; All posts</a>
+
+    <article class="mt-4 sm:mt-6">
+      <header>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">RustyFiles</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Windows 11</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Rust</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">File Manager</span>
+        </div>
+        <h1 class="mt-2.5 text-2xl font-bold leading-snug tracking-tight text-stone-900 sm:text-3xl dark:text-white">RustyFiles: Free File Explorer Alternative for Windows 11</h1>
+        <p class="mt-2 font-sans text-sm text-stone-500">
+          <time datetime="2026-12-19">19 December 2026</time> · 5 min read
+        </p>
+      </header>
+
+      <div class="prose prose-stone mt-6 sm:mt-8 max-w-none text-left dark:prose-invert">
+        <p>RustyFiles is a free, open-source file manager for Windows 11 and macOS, written from scratch in Rust. It keeps disk work off the window thread, so a 100,000-file folder opens in 101 ms. Version 1.3.1 shipped on 19 December 2026.</p>
+
+        <div id="quick-answer" class="not-prose my-6 rounded-xl border border-stone-200 bg-stone-50 p-4 sm:p-5 dark:border-stone-800 dark:bg-stone-900/60">
+          <p class="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <svg class="h-4 w-4 text-emerald-600 dark:text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+            </svg>
+            Quick Summary (The Short Version)
+          </p>
+          <ul class="mt-3 space-y-2 font-sans text-sm text-stone-700 dark:text-stone-300">
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What is it?</strong> A free, MIT-licensed File Explorer replacement in Rust for Windows 11, plus a macOS 26 beta and early Linux build.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>Why it stands out:</strong> It opens 100,000 files in 101 ms, copies small files 17× faster, and adds tabs, dual panes, archives as folders and Space-bar previews.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>Where it stops:</strong> The Windows installer is unsigned, so SmartScreen warns. macOS misses DirectLook; Ferry, Dock and Linux are experimental.</span>
+            </li>
+          </ul>
+        </div>
+
+        <figure>
+          <img src="../../assets/images/2026/rustyfiles/rustyfiles-projects.webp"
+               alt="RustyFiles main window showing a Projects folder in details view with sidebar, tabs, and file list over a glass background"
+               width="1320" height="568" loading="lazy" decoding="async">
+          <figcaption>The main window in details view. Image: <a href="https://rustyfiles.com/">RustyFiles</a>.</figcaption>
+        </figure>
+
+        <h2>What is RustyFiles really?</h2>
+        <p>RustyFiles is a desktop file manager built to replace File Explorer for everyday work. It is written from scratch in Rust and drawn on the GPU, with a CPU fallback when a game takes the GPU. It is MIT licensed and maintained by Özer Güzel.</p>
+        <p>This is a docs-first review: I read the official site, feature list, GitHub README and 1.3.1 notes rather than installing it on Windows 11. It is its own app, not an Explorer add-on. You can optionally make it your default file manager, so folders, Win+E and the Recycle Bin open there; uninstalling restores Explorer. For more Rust-native rewrites, see <a href="../rscode-vs-vscode/">RSCode</a> and <a href="../lightcraft/">LightCraft</a>.</p>
+
+        <h2>How fast is it, and what do the numbers prove?</h2>
+        <p>On the project's benchmark machine, RustyFiles opened a 100,000-file folder in 101 ms while running in the background. File Explorer took 1.15 s, Files 4.3 took 3.96 s and Arke 0.12 took 111 ms. From a cold start, RustyFiles took 237 ms.</p>
+        <div class="not-prose my-6 overflow-x-auto">
+          <table class="w-full border-collapse text-left font-sans text-sm">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <th class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Test</th>
+                <th class="py-2 px-3 font-semibold text-stone-900 dark:text-white">RustyFiles</th>
+                <th class="py-2 px-3 font-semibold text-stone-900 dark:text-white">File Explorer</th>
+                <th class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Others</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td class="py-2 px-3">Open 100,000 files</td>
+                <td class="py-2 px-3">101 ms</td>
+                <td class="py-2 px-3">1.15 s</td>
+                <td class="py-2 px-3">Files 3.96 s; Arke 111 ms</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td class="py-2 px-3">Private memory</td>
+                <td class="py-2 px-3">52 MB</td>
+                <td class="py-2 px-3">87 MB</td>
+                <td class="py-2 px-3">Files 278 MB</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3">Copy 10,000 small files</td>
+                <td class="py-2 px-3">1.0 s</td>
+                <td class="py-2 px-3">17.0 s</td>
+                <td class="py-2 px-3">-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Those numbers come from one machine: Ryzen 7 9800X3D, 32 GB RAM, NVMe SSD, Windows 11, median of three runs in December 2026. The same test ships under Settings › Speed test, so you can check your own PC. Note the ceiling: one 4.3 GB file took 1.53 s versus 1.92 s for Windows, because large sequential copies are limited by the disk.</p>
+
+        <h2>Which features change how you work?</h2>
+        <p>The speed gets attention, but the workflow features are why you stay. Tabs can be dragged into a new window or saved as named sessions. Dual pane puts two folders side by side and compares them with Shift+F2.</p>
+
+        <figure>
+          <img src="../../assets/images/2026/rustyfiles/rustyfiles-dual-pane.webp"
+               alt="RustyFiles showing two file panes side by side, with the Projects folder on the left and files on the right"
+               width="1296" height="768" loading="lazy" decoding="async">
+          <figcaption>Dual pane with two folders side by side. Image: <a href="https://rustyfiles.com/features">RustyFiles features</a>.</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>Archives open like folders:</strong> ZIP, 7z, RAR, tar, tar.zst and ISO, including password-protected ones; edit ZIP, 7z and tar in place.</li>
+          <li><strong>DirectLook previews:</strong> press Space to preview video, audio, images, PDFs, code and archives in a separate process; it can also serve Explorer.</li>
+          <li><strong>Daily tools:</strong> command palette (Ctrl+Shift+P), bulk rename, colour tags, Git status column, folder sizes, disk usage treemap, FTP/SFTP and network shares.</li>
+          <li><strong>Extras:</strong> right-click Convert, add-ons HyperDownload, HyperTask and inalterm, plus 49 languages.</li>
+        </ul>
+
+        <figure>
+          <img src="../../assets/images/2026/rustyfiles/rustyfiles-photos.webp"
+               alt="RustyFiles Photos folder in grid view with an image selected and its details in the preview pane on the right"
+               width="1296" height="768" loading="lazy" decoding="async">
+          <figcaption>Photos view with the preview pane showing dimensions and metadata. Image: <a href="https://rustyfiles.com/features">RustyFiles features</a>.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="../../assets/images/2026/rustyfiles/rustyfiles-archives.webp"
+               alt="RustyFiles browsing the contents of photos-2026.zip as a normal folder with image files and a raw subfolder"
+               width="1296" height="768" loading="lazy" decoding="async">
+          <figcaption>A ZIP opened like any other folder. Image: <a href="https://rustyfiles.com/features">RustyFiles features</a>.</figcaption>
+        </figure>
+
+        <h2>How do I install it safely?</h2>
+        <p>Download from the official site or GitHub Releases and run the installer. No administrator rights are needed. Scoop users can install it from the official bucket:</p>
+        <pre><code class="language-text">scoop bucket add rustyfiles https://github.com/gelenmedya/scoop-rustyfiles
+scoop install rustyfiles/rustyfiles</code></pre>
+        <p>Windows will probably warn you. RustyFiles is not code-signed yet, so SmartScreen may show a warning: choose "More info", then "Run anyway". The macOS beta is signed and notarized by Apple; open the DMG and drag RustyFiles to Applications. Version 1.3.1 asks once on a new install before changing how folders open.</p>
+
+        <h2>What breaks, and where does it stop?</h2>
+        <p>Two things will bite you before the features do: trust prompts and platform gaps.</p>
+        <ul>
+          <li><strong>Antivirus false positives:</strong> Defender may flag the installer as a trojan. The project calls it a false positive about its launcher; SignPath Foundation code signing is still pending.</li>
+          <li><strong>Fake download sites:</strong> Use only rustyfiles.com, GitHub Releases, winget, Scoop or SourceForge. rustyfiles.org is not theirs and served a copy with a hidden crypto miner.</li>
+          <li><strong>macOS beta limits:</strong> Needs macOS 26 (Tahoe). Dock, desktop, HyperSearch and DirectLook stay Windows-only; HyperDownload for Mac comes later.</li>
+          <li><strong>Experimental parts:</strong> Ferry, Dock, Start, desktop, HyperGlass and shell mode are off by default; the Linux build is early.</li>
+          <li><strong>Benchmark context:</strong> Published numbers come from one high-end desktop; slow drives and network shares will feel slower.</li>
+        </ul>
+
+        <figure>
+          <img src="../../assets/images/2026/rustyfiles/rustyfiles-ferry.webp"
+               alt="RustyFiles Settings › Ferry showing nearby devices, an incoming file offer, and a transfer at 61 percent"
+               width="1600" height="875" loading="lazy" decoding="async">
+          <figcaption>Ferry sends files directly over the local network; devices shown are illustrative. Image: <a href="https://rustyfiles.com/">RustyFiles</a>.</figcaption>
+        </figure>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is RustyFiles free?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes. It is MIT licensed, with no account or ads mentioned on its site. The source is on GitHub and sponsorship is optional.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is RustyFiles safe to install?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">It is open source, but the Windows installer is unsigned, so SmartScreen may warn. Download only from rustyfiles.com, GitHub Releases, winget, Scoop or SourceForge.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Does RustyFiles work on macOS?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes, in beta, for macOS 26 on Apple silicon or Intel. It is signed and notarized, but DirectLook, Dock and HyperSearch stay Windows-only.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Can it replace File Explorer?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes. Settings › Advanced › Set as default file manager makes folders, Win+E and the Recycle Bin open in RustyFiles; uninstalling restores Explorer.</p>
+          </div>
+        </div>
+
+        <h2>Takeaway</h2>
+        <p>RustyFiles attacks the real annoyance of File Explorer: waiting. If you spend your day in Explorer on Windows 11, install it this week, open your biggest folder and run the built-in speed test. Then decide whether an unsigned installer matters more than the seconds you get back.</p>
+        <ul>
+          <li><a href="https://rustyfiles.com/">RustyFiles official site</a> - downloads and overview</li>
+          <li><a href="https://rustyfiles.com/features">RustyFiles features</a> - all 467 features and shortcuts</li>
+          <li><a href="https://github.com/gelenmedya/rustyfiles">GitHub repository</a> - source, README and benchmarks</li>
+        </ul>
+
+      </div>
+
+      <footer class="mt-10 border-t border-stone-200 pt-6 dark:border-stone-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-sans text-xs font-medium text-stone-500 dark:text-stone-400">Tagged:</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">RustyFiles</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Windows 11</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Rust</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">File Manager</span>
+        </div>
+        <p class="mt-4 font-sans text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+          <strong class="font-semibold text-stone-600 dark:text-stone-300">Image credits:</strong>
+          Screenshots and Ferry illustration from the official <a href="https://rustyfiles.com/" class="underline underline-offset-2 hover:text-stone-900 dark:hover:text-white">RustyFiles website</a> (homepage and <a href="https://rustyfiles.com/features" class="underline underline-offset-2 hover:text-stone-900 dark:hover:text-white">features page</a>); Open Graph card from <a href="https://rustyfiles.com/opengraph-image.png" class="underline underline-offset-2 hover:text-stone-900 dark:hover:text-white">rustyfiles.com/opengraph-image.png</a>. RustyFiles is <a href="https://github.com/gelenmedya/rustyfiles/blob/main/LICENSE" class="underline underline-offset-2 hover:text-stone-900 dark:hover:text-white">MIT licensed</a>.
+        </p>
+      </footer>
+
+    </article>
+
+    <nav class="mt-12 border-t border-stone-200 pt-6 font-sans text-sm dark:border-stone-800" aria-label="Post navigation">
+      <a href="/" class="text-stone-500 hover:text-stone-900 dark:hover:text-white">&larr; Back to all posts</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-brand">
+        <a href="/" class="site-footer-logo" aria-label="byteportal.tech - home">Byte<em>Portal</em></a>
+        <p>Honest reviews, head-to-head comparisons, and hands-on tutorials for people who want AI tools to earn their keep.</p>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <p class="footer-label">Explore</p>
+        <a href="/#post-feed">Latest notes</a>
+        <a href="/about/">About</a>
+      </nav>
+      <nav class="footer-col" aria-label="Legal">
+        <p class="footer-label">Legal</p>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+    <div class="site-footer-legal">
+      <span>© 2026 byteportal.tech</span>
+      <span>Tested by hand. Written without fluff.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js" defer></script>
+  <script src="../../assets/js/main.js" defer></script>
+  <script src="/assets/js/experience.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:gd='http://schemas.google.com/g/2005'>
+  <title type='html'>Byte Portal</title>
+  <generator>Blogger</generator>
+  <updated>2026-12-19T13:01:23.000Z</updated>
+  <entry>
+    <category scheme='http://schemas.google.com/g/2005#kind' term='http://schemas.google.com/blogger/2008/kind#post'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='RustyFiles'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Windows 11'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Rust'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='File Manager'/>
+    <id>tag:blogger.com,1999:blog-8931891139247852068.post-rustyfiles</id>
+    <published>2026-12-19T13:01:23.000Z</published>
+    <updated>2026-12-19T13:01:23.000Z</updated>
+    <title type='html'>RustyFiles: Free File Explorer Alternative for Windows 11</title>
+    <content type='html'><![CDATA[
+    <div style="padding: 12px 16px; background: #f4f4f5; border-left: 4px solid #18181b; margin-bottom: 24px; font-family: sans-serif;">
+      <strong>Note:</strong> This article was originally published on <a href="https://www.byteportal.tech/blogs/rustyfiles/" target="_blank" rel="noopener">BytePortal</a>.
+    </div>
+    
+
+        <p>RustyFiles is a free, open-source file manager for Windows 11 and macOS, written from scratch in Rust. It keeps disk work off the window thread, so a 100,000-file folder opens in 101 ms. Version 1.3.1 shipped on 19 December 2026.</p>
+
+        <div id="quick-answer" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin:24px 0; font-family:sans-serif;">
+          <p class="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <span style="display:inline-block; font-size:18px; color:#059669; margin-right:6px; vertical-align:middle;">✔</span>
+            Quick Summary (The Short Version)
+          </p>
+          <ul class="mt-3 space-y-2 font-sans text-sm text-stone-700 dark:text-stone-300">
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What is it?</strong> A free, MIT-licensed File Explorer replacement in Rust for Windows 11, plus a macOS 26 beta and early Linux build.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>Why it stands out:</strong> It opens 100,000 files in 101 ms, copies small files 17× faster, and adds tabs, dual panes, archives as folders and Space-bar previews.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>Where it stops:</strong> The Windows installer is unsigned, so SmartScreen warns. macOS misses DirectLook; Ferry, Dock and Linux are experimental.</span>
+            </li>
+          </ul>
+        </div>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/rustyfiles/rustyfiles-projects.webp"
+               alt="RustyFiles main window showing a Projects folder in details view with sidebar, tabs, and file list over a glass background"
+               width="1320" height="568" loading="lazy" decoding="async">
+          <figcaption>The main window in details view. Image: <a href="https://rustyfiles.com/">RustyFiles</a>.</figcaption>
+        </figure>
+
+        <h2>What is RustyFiles really?</h2>
+        <p>RustyFiles is a desktop file manager built to replace File Explorer for everyday work. It is written from scratch in Rust and drawn on the GPU, with a CPU fallback when a game takes the GPU. It is MIT licensed and maintained by Özer Güzel.</p>
+        <p>This is a docs-first review: I read the official site, feature list, GitHub README and 1.3.1 notes rather than installing it on Windows 11. It is its own app, not an Explorer add-on. You can optionally make it your default file manager, so folders, Win+E and the Recycle Bin open there; uninstalling restores Explorer. For more Rust-native rewrites, see <a href="https://www.byteportal.tech/blogs/rscode-vs-vscode/">RSCode</a> and <a href="https://www.byteportal.tech/blogs/lightcraft/">LightCraft</a>.</p>
+
+        <h2>How fast is it, and what do the numbers prove?</h2>
+        <p>On the project's benchmark machine, RustyFiles opened a 100,000-file folder in 101 ms while running in the background. File Explorer took 1.15 s, Files 4.3 took 3.96 s and Arke 0.12 took 111 ms. From a cold start, RustyFiles took 237 ms.</p>
+        <div class="not-prose my-6 overflow-x-auto">
+          <table style="width:100%; border-collapse:collapse; margin:24px 0; font-family:sans-serif; font-size:14px; border:1px solid #e2e8f0;">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Test</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">RustyFiles</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">File Explorer</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Others</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Open 100,000 files</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">101 ms</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">1.15 s</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Files 3.96 s; Arke 111 ms</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Private memory</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">52 MB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">87 MB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Files 278 MB</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Copy 10,000 small files</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">1.0 s</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">17.0 s</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Those numbers come from one machine: Ryzen 7 9800X3D, 32 GB RAM, NVMe SSD, Windows 11, median of three runs in December 2026. The same test ships under Settings › Speed test, so you can check your own PC. Note the ceiling: one 4.3 GB file took 1.53 s versus 1.92 s for Windows, because large sequential copies are limited by the disk.</p>
+
+        <h2>Which features change how you work?</h2>
+        <p>The speed gets attention, but the workflow features are why you stay. Tabs can be dragged into a new window or saved as named sessions. Dual pane puts two folders side by side and compares them with Shift+F2.</p>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/rustyfiles/rustyfiles-dual-pane.webp"
+               alt="RustyFiles showing two file panes side by side, with the Projects folder on the left and files on the right"
+               width="1296" height="768" loading="lazy" decoding="async">
+          <figcaption>Dual pane with two folders side by side. Image: <a href="https://rustyfiles.com/features">RustyFiles features</a>.</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>Archives open like folders:</strong> ZIP, 7z, RAR, tar, tar.zst and ISO, including password-protected ones; edit ZIP, 7z and tar in place.</li>
+          <li><strong>DirectLook previews:</strong> press Space to preview video, audio, images, PDFs, code and archives in a separate process; it can also serve Explorer.</li>
+          <li><strong>Daily tools:</strong> command palette (Ctrl+Shift+P), bulk rename, colour tags, Git status column, folder sizes, disk usage treemap, FTP/SFTP and network shares.</li>
+          <li><strong>Extras:</strong> right-click Convert, add-ons HyperDownload, HyperTask and inalterm, plus 49 languages.</li>
+        </ul>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/rustyfiles/rustyfiles-photos.webp"
+               alt="RustyFiles Photos folder in grid view with an image selected and its details in the preview pane on the right"
+               width="1296" height="768" loading="lazy" decoding="async">
+          <figcaption>Photos view with the preview pane showing dimensions and metadata. Image: <a href="https://rustyfiles.com/features">RustyFiles features</a>.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/rustyfiles/rustyfiles-archives.webp"
+               alt="RustyFiles browsing the contents of photos-2026.zip as a normal folder with image files and a raw subfolder"
+               width="1296" height="768" loading="lazy" decoding="async">
+          <figcaption>A ZIP opened like any other folder. Image: <a href="https://rustyfiles.com/features">RustyFiles features</a>.</figcaption>
+        </figure>
+
+        <h2>How do I install it safely?</h2>
+        <p>Download from the official site or GitHub Releases and run the installer. No administrator rights are needed. Scoop users can install it from the official bucket:</p>
+        <pre><code class="language-text">scoop bucket add rustyfiles https://github.com/gelenmedya/scoop-rustyfiles
+scoop install rustyfiles/rustyfiles</code></pre>
+        <p>Windows will probably warn you. RustyFiles is not code-signed yet, so SmartScreen may show a warning: choose "More info", then "Run anyway". The macOS beta is signed and notarized by Apple; open the DMG and drag RustyFiles to Applications. Version 1.3.1 asks once on a new install before changing how folders open.</p>
+
+        <h2>What breaks, and where does it stop?</h2>
+        <p>Two things will bite you before the features do: trust prompts and platform gaps.</p>
+        <ul>
+          <li><strong>Antivirus false positives:</strong> Defender may flag the installer as a trojan. The project calls it a false positive about its launcher; SignPath Foundation code signing is still pending.</li>
+          <li><strong>Fake download sites:</strong> Use only rustyfiles.com, GitHub Releases, winget, Scoop or SourceForge. rustyfiles.org is not theirs and served a copy with a hidden crypto miner.</li>
+          <li><strong>macOS beta limits:</strong> Needs macOS 26 (Tahoe). Dock, desktop, HyperSearch and DirectLook stay Windows-only; HyperDownload for Mac comes later.</li>
+          <li><strong>Experimental parts:</strong> Ferry, Dock, Start, desktop, HyperGlass and shell mode are off by default; the Linux build is early.</li>
+          <li><strong>Benchmark context:</strong> Published numbers come from one high-end desktop; slow drives and network shares will feel slower.</li>
+        </ul>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/rustyfiles/rustyfiles-ferry.webp"
+               alt="RustyFiles Settings › Ferry showing nearby devices, an incoming file offer, and a transfer at 61 percent"
+               width="1600" height="875" loading="lazy" decoding="async">
+          <figcaption>Ferry sends files directly over the local network; devices shown are illustrative. Image: <a href="https://rustyfiles.com/">RustyFiles</a>.</figcaption>
+        </figure>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is RustyFiles free?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes. It is MIT licensed, with no account or ads mentioned on its site. The source is on GitHub and sponsorship is optional.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is RustyFiles safe to install?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">It is open source, but the Windows installer is unsigned, so SmartScreen may warn. Download only from rustyfiles.com, GitHub Releases, winget, Scoop or SourceForge.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Does RustyFiles work on macOS?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes, in beta, for macOS 26 on Apple silicon or Intel. It is signed and notarized, but DirectLook, Dock and HyperSearch stay Windows-only.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Can it replace File Explorer?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes. Settings › Advanced › Set as default file manager makes folders, Win+E and the Recycle Bin open in RustyFiles; uninstalling restores Explorer.</p>
+          </div>
+        </div>
+
+        <h2>Takeaway</h2>
+        <p>RustyFiles attacks the real annoyance of File Explorer: waiting. If you spend your day in Explorer on Windows 11, install it this week, open your biggest folder and run the built-in speed test. Then decide whether an unsigned installer matters more than the seconds you get back.</p>
+        <ul>
+          <li><a href="https://rustyfiles.com/">RustyFiles official site</a> - downloads and overview</li>
+          <li><a href="https://rustyfiles.com/features">RustyFiles features</a> - all 467 features and shortcuts</li>
+          <li><a href="https://github.com/gelenmedya/rustyfiles">GitHub repository</a> - source, README and benchmarks</li>
+        </ul>
+
+      ]]></content>
+    <author>
+      <name>Byte Portal</name>
+    </author>
+  </entry>
+</feed>

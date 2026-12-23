@@ -98,6 +98,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="/assets/css/experience.css">
 
+
 </head>
 
 <body class="bp flex min-h-screen flex-col antialiased">
@@ -128,24 +129,17 @@
   <main id="main" class="home-main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>AI tools · tested, not hyped</p>
+        <p class="kicker">AI tools · tested, not hyped</p>
         <h1 id="hero-title">Explore AI tools.<br><em>Unlock</em> productivity.</h1>
         <p class="hero-lead">Honest reviews, head-to-head comparisons, and hands-on tutorials that make AI tools earn their keep — without the hype.</p>
         <div class="hero-actions">
           <a href="#post-feed" class="btn btn-primary">Browse the latest <span aria-hidden="true">↓</span></a>
           <a href="/about/" class="btn btn-ghost">How we test</a>
         </div>
-        <dl class="hero-stats">
-          <div><dt>Field notes</dt><dd data-post-count>17</dd></div>
-          <div><dt>Sponsored verdicts</dt><dd>0</dd></div>
-          <div><dt>Paywall</dt><dd>None</dd></div>
-        </dl>
       </div>
       <div class="hero-stage" aria-hidden="true">
-        <div id="hero-3d"></div>
+        <canvas id="tool-orbit"></canvas>
         <div class="hero-stage-grid"></div>
-        <span class="hero-chip hero-chip-top">WebGL / Net</span>
-        <span class="hero-chip hero-chip-bottom">Live · 3D</span>
       </div>
     </section>
 
@@ -165,6 +159,23 @@
       <ol id="post-feed" class="post-feed">
       <li class="py-6">
         <article>
+          <a href="./blogs/sculta/" class="group block">
+            <div class="flex flex-wrap items-center gap-2">
+              <time datetime="2026-12-23" class="font-sans text-sm text-stone-500">23 Dec 2026</time>
+              <span class="text-stone-300 dark:text-stone-700">·</span>
+              <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">3D Modeling</span>
+              <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">AI Agents</span>
+              <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">MCP</span>
+              <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Rust</span>
+            </div>
+            <h2 class="mt-2 text-xl font-semibold text-stone-900 group-hover:underline dark:text-white">3D Modeling for AI Agents: Sculta vs Headless Blender</h2>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Sculta is a 1.7 MB pure-Rust 3D modeling engine that turns short scripts into watertight meshes in milliseconds via CLI or MCP. Here is what it does, where it beats headless Blender, and what breaks.</p>
+          </a>
+        </article>
+      </li>
+
+      <li class="py-6">
+        <article>
           <a href="./blogs/bun-compile/" class="group block">
             <div class="flex flex-wrap items-center gap-2">
               <time datetime="2026-12-20" class="font-sans text-sm text-stone-500">20 Dec 2026</time>
@@ -176,6 +187,23 @@
             </div>
             <h2 class="mt-2 text-xl font-semibold text-stone-900 group-hover:underline dark:text-white">Compile TypeScript to a Single Binary with bun compile</h2>
             <p class="mt-1 text-stone-600 dark:text-stone-400">bun compile turns your TypeScript and npm packages into one executable that runs without Bun or Node. A hello world is 70.4 MB, or 19.4 MB trimmed. Here is what you gain and what breaks.</p>
+          </a>
+        </article>
+      </li>
+
+      <li class="py-6">
+        <article>
+          <a href="./blogs/rustyfiles/" class="group block">
+            <div class="flex flex-wrap items-center gap-2">
+              <time datetime="2026-12-19" class="font-sans text-sm text-stone-500">19 Dec 2026</time>
+              <span class="text-stone-300 dark:text-stone-700">·</span>
+              <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">RustyFiles</span>
+              <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Windows 11</span>
+              <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Rust</span>
+              <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">File Manager</span>
+            </div>
+            <h2 class="mt-2 text-xl font-semibold text-stone-900 group-hover:underline dark:text-white">RustyFiles: Free File Explorer Alternative for Windows 11</h2>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">RustyFiles opens a 100,000-file folder in 101 ms and copies small files 17x faster than Windows. Tabs, dual panes, archives as folders, and the unsigned-installer warning to know about.</p>
           </a>
         </article>
       </li>
@@ -459,7 +487,6 @@
           </a>
         </article>
       </li>
-    
       </ol>
 
       <p id="feed-status" class="feed-status" aria-live="polite" hidden>No articles match your search.</p>

@@ -1,5 +1,5 @@
 // BytePortal motion layer: Lenis smooth scroll, GSAP ScrollTrigger reveals,
-// a lazy Vanta.NET 3D hero, and small UI affordances (header state, post
+// a canvas 3D orbit of the tools this blog covers, and small UI affordances (header state, post
 // reading progress). Every dependency is optional: if a CDN is blocked or
 // the reader prefers reduced motion, the page stays fully usable and static.
 (function () {
@@ -14,9 +14,7 @@
   const CDN = {
     gsap: 'https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js',
     scrollTrigger: 'https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js',
-    lenis: 'https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js',
-    three: 'https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js',
-    vanta: 'https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js'
+    lenis: 'https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js'
   };
 
   /* ---------- always-on UI polish (no animation library needed) ---------- */
@@ -33,13 +31,6 @@
     wrap.appendChild(fill);
     document.body.appendChild(wrap);
     return fill;
-  }
-
-  const postCount = document.querySelector('#post-feed') ? document.querySelectorAll('#post-feed > li').length : null;
-  if (postCount !== null) {
-    for (const el of document.querySelectorAll('[data-post-count]')) {
-      el.textContent = String(postCount);
-    }
   }
 
   let scrollQueued = false;
@@ -62,6 +53,8 @@
   }, { passive: true });
   syncScrollUi();
 
+  initToolOrbit();
+
   if (lightMode) return;
 
   /* ---------- helpers ---------- */
@@ -83,14 +76,6 @@
       });
     }
     return scripts[src];
-  }
-
-  function whenIdle(fn) {
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(fn, { timeout: 2200 });
-    } else {
-      window.setTimeout(fn, 600);
-    }
   }
 
   /* ---------- GSAP + Lenis + ScrollTrigger ---------- */
@@ -227,85 +212,122 @@
     });
   }
 
-  /* ---------- Vanta.NET 3D hero (home page only, lazy) ---------- */
+  /* ---------- 3D tool orbit (home page only) ----------
+     The actual subjects of this blog's posts, on a rotating sphere
+     around a byteportal.tech hub. Canvas 2D with manual projection:
+     no WebGL, no CDN weight. Drag to spin; one static frame when
+     the reader prefers reduced motion or has data saver on. */
 
-  function hasWebGL() {
-    try {
-      const canvas = document.createElement('canvas');
-      return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
-    } catch (error) {
-      return false;
+  function initToolOrbit() {
+    const canvas = document.getElementById('tool-orbit');
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    const labels = ['Cursor', 'VS Code', 'Docker', 'n8n', 'Remotion', 'Lovable', 'Spline AI', 'OpenCode', 'Dokploy', 'Coolify', 'Supabase', 'AWS', 'WhatsApp', 'RSCode'];
+    const nodes = labels.map(function (label, i) {
+      const y = 1 - (i / (labels.length - 1)) * 2;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const t = i * 2.399963; // golden angle: even spread, no clumping
+      return { label: label, x: Math.cos(t) * r, y: y, z: Math.sin(t) * r };
+    });
+
+    let w = 0, h = 0, rotY = 0.6, rotX = 0.35, velY = 0.0035;
+    let dragging = false, lastX = 0, lastY = 0, visible = true;
+    let ink = '#171412', accent = '#b9482b', line = '#ccc4b8';
+
+    function readColors() {
+      const cs = getComputedStyle(document.documentElement);
+      ink = cs.getPropertyValue('--ink').trim() || ink;
+      accent = cs.getPropertyValue('--accent').trim() || accent;
+      line = cs.getPropertyValue('--line-strong').trim() || line;
+      draw();
     }
-  }
+    readColors();
+    new MutationObserver(readColors).observe(root, { attributes: true, attributeFilter: ['class'] });
 
-  function vantaOptions(el) {
-    const dark = root.classList.contains('dark');
-    return {
-      el: el,
-      mouseControls: finePointer.matches,
-      touchControls: false,
-      gyroControls: false,
-      minHeight: 200,
-      minWidth: 200,
-      scale: 1,
-      scaleMobile: 1,
-      color: dark ? 0xe17a5c : 0xb9482b,
-      backgroundColor: dark ? 0x171412 : 0xfffdf9,
-      points: 9,
-      maxDistance: 23,
-      spacing: 18,
-      showDots: true
-    };
-  }
+    function draw() {
+      if (!w || !h) return;
+      ctx.clearRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2, radius = Math.min(w, h) * 0.36;
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      const pts = nodes.map(function (n) {
+        const x1 = n.x * cosY + n.z * sinY;
+        const z1 = -n.x * sinY + n.z * cosY;
+        const y1 = n.y * cosX - z1 * sinX;
+        const z2 = n.y * sinX + z1 * cosX;
+        const scale = 3 / (3 - z2); // z2 > 0 is toward the viewer
+        return { label: n.label, x: cx + x1 * radius * scale, y: cy + y1 * radius * scale, z: z2, scale: scale };
+      }).sort(function (a, b) { return a.z - b.z; }); // painter's order
 
-  function mountVanta(el) {
-    if (!window.VANTA || !window.VANTA.NET) return;
+      ctx.lineWidth = 1;
+      for (const p of pts) {
+        ctx.strokeStyle = line;
+        ctx.globalAlpha = 0.25 + 0.45 * ((p.z + 1) / 2);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+      ctx.textAlign = 'center';
+      for (const p of pts) {
+        const depth = (p.z + 1) / 2; // 0 back, 1 front
+        ctx.fillStyle = ink;
+        ctx.globalAlpha = 0.3 + 0.7 * depth;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.4 * p.scale, 0, 6.2832); ctx.fill();
+        if (depth > 0.45) {
+          ctx.font = (w < 440 ? '10px' : '11px') + ' "Instrument Sans", ui-sans-serif, system-ui, sans-serif';
+          ctx.fillText(p.label, p.x, p.y - 9 * p.scale);
+        }
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 6.2832); ctx.fill();
+      if (h >= 250) {
+        ctx.font = '600 12px "Instrument Sans", ui-sans-serif, system-ui, sans-serif';
+        ctx.fillStyle = ink;
+        ctx.fillText('byteportal.tech', cx, cy + 22);
+      }
+    }
 
-    let dark = root.classList.contains('dark');
-    let effect = window.VANTA.NET(vantaOptions(el));
-    el.classList.add('is-live');
+    function resize() {
+      const box = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = box.width; h = box.height;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
 
-    // Re-tint the scene when the reader flips light/dark mode.
-    new MutationObserver(function () {
-      const next = root.classList.contains('dark');
-      if (next === dark) return;
-      dark = next;
-      try {
-        if (effect) effect.destroy();
-      } catch (error) { /* already gone */ }
-      el.replaceChildren();
-      effect = window.VANTA.NET(vantaOptions(el));
-      el.classList.add('is-live');
-    }).observe(root, { attributes: true, attributeFilter: ['class'] });
-  }
+    canvas.addEventListener('pointerdown', function (e) {
+      dragging = true; lastX = e.clientX; lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      rotY += dx * 0.008; velY = dx * 0.008;
+      rotX = Math.max(-0.9, Math.min(0.9, rotX + dy * 0.005));
+      draw();
+    });
+    function endDrag() { dragging = false; }
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    window.addEventListener('resize', resize);
 
-  function initVanta(el) {
-    if (!hasWebGL()) return;
-    loadScript(CDN.three)
-      .then(function () { return loadScript(CDN.vanta); })
-      .then(function () { mountVanta(el); })
-      .catch(function () { /* keep the CSS orbital fallback */ });
-  }
-
-  function scheduleVanta() {
-    const el = document.getElementById('hero-3d');
-    if (!el) return;
-    if (/(^|-)2g$/.test(connection.effectiveType || '')) return;
-
-    const start = function () {
-      whenIdle(function () { initVanta(el); });
-    };
+    resize();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    if (lightMode) return; // static frame only
 
     if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(function (entries) {
-        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
-        observer.disconnect();
-        start();
-      }, { rootMargin: '200px' });
-      observer.observe(el);
-    } else {
-      start();
+      new IntersectionObserver(function (entries) {
+        visible = entries.some(function (entry) { return entry.isIntersecting; });
+      }, { rootMargin: '120px' }).observe(canvas);
     }
+    (function frame() {
+      if (visible && !document.hidden) {
+        if (!dragging) { rotY += velY; velY += (0.0035 - velY) * 0.02; } // settle back to drift
+        draw();
+      }
+      requestAnimationFrame(frame);
+    })();
   }
 
   function startExperience() {
@@ -314,7 +336,6 @@
     } else {
       window.setTimeout(initMotion, 60);
     }
-    scheduleVanta();
   }
 
   if (document.readyState === 'loading') {

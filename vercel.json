@@ -14,6 +14,21 @@
       "permanent": false
     },
     {
+      "source": "/rustyfiles",
+      "destination": "/blogs/rustyfiles/",
+      "statusCode": 301
+    },
+    {
+      "source": "/rustyfiles/",
+      "destination": "/blogs/rustyfiles/",
+      "statusCode": 301
+    },
+    {
+      "source": "/rustyfiles/:path+",
+      "destination": "/blogs/rustyfiles/:path+",
+      "statusCode": 301
+    },
+    {
       "source": "/meta-outage-december-2026",
       "destination": "/blogs/meta-outage-december-2026/",
       "statusCode": 301

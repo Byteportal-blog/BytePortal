@@ -11,7 +11,15 @@
       <link>https://www.byteportal.tech/</link>
     </image>
     <atom:link href="https://www.byteportal.tech/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 +0000</lastBuildDate>
+
+    <item>
+      <title>3D Modeling for AI Agents: Sculta vs Headless Blender</title>
+      <link>https://www.byteportal.tech/blogs/sculta/</link>
+      <guid isPermaLink="true">https://www.byteportal.tech/blogs/sculta/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Sculta is a 1.7 MB pure-Rust 3D modeling engine for AI agents. Turn a short script into a watertight mesh via CLI or MCP, with no Blender install.</description>
+    </item>
 
     <item>
       <title>Compile TypeScript to a Single Binary with bun compile</title>
@@ -19,6 +27,14 @@
       <guid isPermaLink="true">https://www.byteportal.tech/blogs/bun-compile/</guid>
       <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
       <description>bun compile turns TypeScript and npm packages into one native executable that runs without Bun or Node. Real sizes, Bun 1.5 speed numbers, and where it breaks.</description>
+    </item>
+
+    <item>
+      <title>RustyFiles: Free File Explorer Alternative for Windows 11</title>
+      <link>https://www.byteportal.tech/blogs/rustyfiles/</link>
+      <guid isPermaLink="true">https://www.byteportal.tech/blogs/rustyfiles/</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>RustyFiles is a free, open-source File Explorer alternative in Rust for Windows 11 and macOS. It opens 100,000 files in 101 ms and previews with Space.</description>
     </item>
 
     <item>

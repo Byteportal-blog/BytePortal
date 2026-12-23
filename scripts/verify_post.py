@@ -85,7 +85,7 @@ def verify(slug="photocraft"):
         for src in img_matches:
             if src.startswith('http'):
                 continue
-            img_rel = os.path.normpath(os.path.join(f'blogs/{slug}', src))
+            img_rel = os.path.normpath(src.lstrip('/') if src.startswith('/') else os.path.join(f'blogs/{slug}', src))
             if not os.path.exists(img_rel):
                 errors.append(f'Image missing: {img_rel} (src={src})')
             elif img_rel.lower().endswith('.svg'):

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+
+  <!-- Google Tag Manager (Non-blocking) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    function initGTM() {
+      if (window._gtmLoaded) return;
+      window._gtmLoaded = true;
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5Q72V9MT';
+      document.head.appendChild(s);
+    }
+    if (document.readyState === 'complete') {
+      setTimeout(initGTM, 1500);
+    } else {
+      window.addEventListener('load', function() { setTimeout(initGTM, 1500); });
+      ['scroll', 'keydown', 'pointerdown', 'touchstart'].forEach(function(e) {
+        window.addEventListener(e, initGTM, { once: true, passive: true });
+      });
+    }
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(c,l,a,r,i,t,y);
+  </script>
+
+  <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-8940675546180095">
+
+  <!-- SEO -->
+  <meta name="robots" content="index, follow">
+  <title>3D Modeling for AI Agents: Sculta vs Headless Blender</title>
+  <meta name="description" content="Sculta is a 1.7 MB pure-Rust 3D modeling engine for AI agents. Turn a short script into a watertight mesh via CLI or MCP, with no Blender install.">
+  <meta name="author" content="Byte Portal">
+  <link rel="canonical" href="https://www.byteportal.tech/blogs/sculta/">
+  <link rel="alternate" type="application/rss+xml" title="byteportal.tech" href="/feed.xml">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="3D Modeling for AI Agents: Sculta vs Headless Blender">
+  <meta property="og:description" content="Sculta is a 1.7 MB pure-Rust 3D modeling engine for AI agents. Turn a short script into a watertight mesh via CLI or MCP, with no Blender install.">
+  <meta property="og:url" content="https://www.byteportal.tech/blogs/sculta/">
+  <meta property="og:site_name" content="Byte Portal">
+  <meta property="og:image" content="https://www.byteportal.tech/assets/images/2026/sculta/sculta-og.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sculta graphic comparing Blender bpy code and broken geometry with Sculta-Pipe scripts and six watertight rendered parts">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:tag" content="3D Modeling">
+  <meta property="article:tag" content="AI Agents">
+  <meta property="article:tag" content="MCP">
+  <meta property="article:tag" content="Rust">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3D Modeling for AI Agents: Sculta vs Headless Blender">
+  <meta name="twitter:description" content="Sculta is a 1.7 MB pure-Rust 3D modeling engine for AI agents. Turn a short script into a watertight mesh via CLI or MCP, with no Blender install.">
+  <meta name="twitter:image" content="https://www.byteportal.tech/assets/images/2026/sculta/sculta-og.webp">
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "3D Modeling for AI Agents: Sculta vs Headless Blender",
+    "description": "Sculta is a 1.7 MB pure-Rust 3D modeling engine for AI agents. Turn a short script into a watertight mesh via CLI or MCP, with no Blender install.",
+    "keywords": ["3D Modeling", "AI Agents", "MCP", "Rust"],
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": ["#quick-answer", "h1"]
+    },
+    "image": "https://www.byteportal.tech/assets/images/2026/sculta/sculta-og.webp",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Person",
+      "name": "Byte Portal",
+      "url": "https://www.byteportal.tech/about/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Byte Portal",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.byteportal.tech/assets/Byte-Portal-Logo.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.byteportal.tech/blogs/sculta/"
+    }
+  }
+  </script>
+
+  <!-- FAQPage Schema for AI Engines & Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Sculta free to use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Sculta is licensed under GPL-3.0-or-later and is distributed through GitHub Releases and the sculta-3d package on npm. The README warns that third-party download sites such as sculta.cc are unaffiliated."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Sculta need a GPU or Blender?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No GPU is needed; the studio renderer and SVG blueprint generator run on the CPU. Core modeling and .glb, .stl, .3mf, .step, .png, and .svg exports do not need Blender. Optional .blend import and .fbx export use a local Blender bridge via BLENDER_BIN."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I use Sculta with Claude Code or Cursor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Add npx -y -p sculta-3d sculta-mcp --root /path/to/project as a stdio MCP server in your agent's config. The MCP server exposes four tools: eval, inspect, tx, and export. The --root flag limits file access to your project folder."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Sculta a full Blender replacement?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Sculta focuses on headless scripted polyhedral modeling, booleans, rendering previews, and format conversion. It has no interactive viewport, rigging, skinning, or animation; those capabilities are out of core scope."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0d0b" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+
+  <!-- Light is the default. A saved dark choice is applied before paint, no flash. -->
+  <script>
+    if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+  </script>
+
+  <link rel="preload" href="../../assets/css/site.min.css" as="style">
+  <link rel="stylesheet" href="../../assets/css/site.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="/assets/css/experience.css">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github-dark.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github-dark.min.css"></noscript>
+</head>
+
+<body class="bp flex min-h-screen flex-col bg-white text-stone-800 antialiased dark:bg-stone-950 dark:text-stone-200">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-4 focus:rounded focus:bg-stone-900 focus:px-3 focus:py-2 focus:font-sans focus:text-sm focus:text-white">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+      <a href="/" class="site-brand" aria-label="byteportal.tech - home">
+        <img src="/assets/Byte-Portal-Logo.svg" alt="byteportal.tech" width="1337" height="317" class="site-logo" fetchpriority="high">
+      </a>
+      <div class="site-nav-links">
+        <a href="/#post-feed">Articles</a>
+        <a href="/about/">About</a>
+      </div>
+      <div class="site-nav-actions">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="theme-toggle">
+          <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
+          </svg>
+          <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="post-main flex-1">
+    <a href="/" class="font-sans text-sm text-stone-500 hover:text-stone-900 dark:hover:text-white">&larr; All posts</a>
+
+    <article class="mt-4 sm:mt-6">
+      <header>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">3D Modeling</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">AI Agents</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">MCP</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Rust</span>
+        </div>
+        <h1 class="mt-2.5 text-2xl font-bold leading-snug tracking-tight text-stone-900 sm:text-3xl dark:text-white">3D Modeling for AI Agents: Sculta vs Headless Blender</h1>
+        <p class="mt-2 font-sans text-sm text-stone-500">
+          <time datetime="2026-12-23">23 December 2026</time> · 5 min read
+        </p>
+      </header>
+
+      <div class="prose prose-stone mt-6 sm:mt-8 max-w-none text-left dark:prose-invert">
+        <p>You ask your coding agent for a simple mounting flange. It writes Python, launches Blender, and guesses which vertex is edge 31. Twenty seconds later you have a broken mesh and a 953 MB dependency.</p>
+
+        <p><strong>Sculta</strong> is a small pure-Rust answer. At v0.4.7, it turns a short script into a watertight 3D mesh in milliseconds, with no GPU and no Blender install.</p>
+
+        <!-- Quick Summary Box: answer the search query in the first screen, for readers and AI search extractors -->
+        <div id="quick-answer" class="not-prose my-6 rounded-xl border border-stone-200 bg-stone-50 p-4 sm:p-5 dark:border-stone-800 dark:bg-stone-900/60">
+          <p class="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <svg class="h-4 w-4 text-emerald-600 dark:text-emerald-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+            </svg>
+            Quick Summary (The Short Version)
+          </p>
+          <ul class="mt-3 space-y-2 font-sans text-sm text-stone-700 dark:text-stone-300">
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it is:</strong> A headless 3D modeling engine for AI agents: ~1.7 MB native or ~0.8 MB WebAssembly, driven by CLI, JavaScript, or MCP.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it does for you:</strong> Turns Sculta-Pipe scripts into watertight solids and exports GLB, STL, 3MF, STEP, PNG renders, and SVG blueprints with strict checks on by default.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>Where it stops:</strong> No viewport, rigging, or animation. Some formats still need Blender, and the speed claims are the project's own benchmarks.</span>
+            </li>
+          </ul>
+        </div>
+
+        <h2>What is Sculta really?</h2>
+        <p>Sculta is a headless 3D modeling engine, which means it has no graphical interface. You describe geometry in Sculta-Pipe, a declarative language where operations chain with <code>|</code> and selectors like <code>vertical</code> and <code>top_rim</code> address edges by meaning, not index.</p>
+
+        <p>The Rust kernel runs booleans, bevels, shell, loft, threads, text, and smooth SDF blends on the CPU. Every edit is checked for a closed surface (<code>WT=ok</code>), zero non-manifold edges (<code>NM=0</code>), finite vertices, and non-zero volume. A failed edit rolls the scene back.</p>
+
+        <p>For agents, the MCP server is the hook: four tools (<code>eval</code>, <code>inspect</code>, <code>tx</code>, <code>export</code>) in about 900 <code>o200k</code> tokens of schema, with <code>--root</code> to confine file access. Version 0.4.7 shipped on 14 December 2026 with native builds for Linux, macOS, and Windows. License: GPL-3.0-or-later.</p>
+
+        <figure class="my-8">
+          <img src="../../assets/images/2026/sculta/sculta-hero.webp"
+               alt="Sculta comparison graphic showing broken Blender bpy code next to four lines of Sculta-Pipe and six watertight rendered parts"
+               width="1600" height="900" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-900">
+          <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">Sculta's own side-by-side: Blender 5.3 <code>bpy</code> on the left, a four-line Sculta-Pipe script and six watertight parts on the right. Image: <a href="https://github.com/wrong-nebula/sculta" class="underline underline-offset-2">wrong-nebula/sculta</a> (GPL-3.0).</figcaption>
+        </figure>
+
+        <h2>How do you model a part with an AI agent?</h2>
+        <p>The fastest way to try it is npm, which needs Node.js 18+. Here is the official quickstart flange, run with <code>sculta-3d@0.4.7</code> on my machine:</p>
+
+        <pre><code class="language-bash">npx -y sculta-3d@0.4.7 eval --strict \
+  --out flange.glb --render flange.png --draw flange.svg &lt;&lt;'EOF'
+flange = box(4, 2, 0.4)
+  | mat("brushed_steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+  | cut(cyl(0.5, 1))
+  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])
+section(flange, 0.0)
+EOF</code></pre>
+
+        <p>The output was four lines, one 21 KB GLB, one 32 KB PNG, and one 79 KB SVG:</p>
+
+        <pre><code class="language-text">OK [171.67ms] parts=1
+- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]
+query: section(flange, z=0.000): loops=6 area=6.4393 xy=[-2.000,-1.000]..[2.000,1.000] size=[4.000,2.000]</code></pre>
+
+        <p>That 171 ms includes npx startup on my Linux machine; the repo's benchmark reports 15.3 ms for cold-start eval plus GLB export. Either way, an agent can retry a failed boolean without breaking flow.</p>
+
+        <p>To wire it into a terminal agent like <a href="/blogs/opencode/">OpenCode</a>, add <code>npx -y -p sculta-3d sculta-mcp --root /path/to/project</code> as a stdio MCP server. With <code>strict: true</code>, the agent gets the same compact report.</p>
+
+        <figure class="my-8">
+          <img src="../../assets/images/2026/sculta/sculta-quad_views.webp"
+               alt="Four-view studio render of a five-hole flange next to a numbered list of semantic edge selectors and a compact spatial diff readout"
+               width="1600" height="840" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-900">
+          <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">The built-in four-view renderer shows front, right, top, and isometric views without a GPU. The panel also lists the semantic selectors and the token-light diff an agent reads back. Image: <a href="https://github.com/wrong-nebula/sculta" class="underline underline-offset-2">wrong-nebula/sculta</a> (GPL-3.0).</figcaption>
+        </figure>
+
+        <h2>How does it compare to headless Blender?</h2>
+        <p>Sculta is much smaller and faster for scripted, watertight parts, but it is not a full Blender replacement. These numbers come from the project's own 12-model, 9-lab benchmark against headless Blender 5.3 (<code>bpy</code>):</p>
+
+        <div class="not-prose my-6 overflow-x-auto">
+          <table class="w-full border-collapse text-left font-sans text-sm">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <th class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Metric</th>
+                <th class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Headless Blender 5.3</th>
+                <th class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Sculta v0.4.7</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td class="py-2 px-3">Cold-start eval + GLB</td>
+                <td class="py-2 px-3">1,306.8 ms</td>
+                <td class="py-2 px-3">15.3 ms (8-model suite)</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td class="py-2 px-3">Pass@3 (12 models)</td>
+                <td class="py-2 px-3">79.1%</td>
+                <td class="py-2 px-3">95.5%</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td class="py-2 px-3">Completion tokens</td>
+                <td class="py-2 px-3">294,661</td>
+                <td class="py-2 px-3">84,551 (3.49× fewer)</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td class="py-2 px-3">Install footprint</td>
+                <td class="py-2 px-3">953 MB</td>
+                <td class="py-2 px-3">~1.7 MB native / ~0.8 MB WASM</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td class="py-2 px-3">Peak memory RSS</td>
+                <td class="py-2 px-3">223 MB</td>
+                <td class="py-2 px-3">~6–14 MB</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td class="py-2 px-3">Best for</td>
+                <td class="py-2 px-3">Full DCC work, modifiers, animation, .blend</td>
+                <td class="py-2 px-3">Agent loops, parametric solids, fast exports</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3">Weak spot</td>
+                <td class="py-2 px-3">Heavy, slow cold start, brittle bpy indices</td>
+                <td class="py-2 px-3">No viewport or rigging; early 0.x; some formats need Blender</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="my-8">
+          <img src="../../assets/images/2026/sculta/sculta-benchmarks.webp"
+               alt="Benchmark chart comparing Sculta and Blender 5.3 across twelve models, showing lower token counts, higher pass rates, and mean IoU scores"
+               width="1600" height="900" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-900">
+          <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">Per-model pass rate, volumetric IoU, and token reduction from Sculta's published benchmark. Treat it as a vendor claim until you rerun it on your own hardware. Image: <a href="https://github.com/wrong-nebula/sculta" class="underline underline-offset-2">wrong-nebula/sculta</a> (GPL-3.0).</figcaption>
+        </figure>
+
+        <h2>What breaks or gets in the way?</h2>
+        <p>Strict mode is the first surprise: it fails loudly instead of handing you a bad mesh. If a boolean shifts a tool vertex, evaluation rolls back, exits with code 3, and writes no output. Use <code>--no-strict</code> or a checkpoint to inspect.</p>
+
+        <ul>
+          <li><strong>Two formats still want Blender.</strong> <code>.blend</code> import and <code>.fbx</code> export use a local Blender bridge via <code>BLENDER_BIN</code>. <code>.step</code> import needs <code>sculta-cad convert</code>.</li>
+          <li><strong>Hard limits per eval.</strong> 4,096 statements (1,024 on <code>sculta-server</code>), 200,000 faces per part, 512 items per boolean batch, and <code>subsurf</code> capped at level 4.</li>
+          <li><strong>No viewport, rigging, skinning, or animation.</strong> The roadmap pushes a PBR renderer and rigging into separate apps.</li>
+          <li><strong>Early 0.x software.</strong> PRs are disabled in favor of issues, and the README warns that sites like <code>sculta.cc</code> are unaffiliated. Pin your version.</li>
+        </ul>
+
+        <p>It is not a CAD GUI or a sculpting tool. It is a deterministic mesh kernel for scripts and agents. For browser-first 3D scenes, see <a href="/blogs/spline-ai/">Spline AI</a>.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is Sculta free to use?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes. Sculta is GPL-3.0-or-later, distributed via GitHub Releases and the <code>sculta-3d</code> npm package. The README warns that sites like <code>sculta.cc</code> are unaffiliated.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Does Sculta need a GPU or Blender?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">No GPU is needed; renders and SVG blueprints run on the CPU, and core modeling plus <code>.glb</code>, <code>.stl</code>, <code>.3mf</code>, <code>.step</code>, <code>.png</code>, and <code>.svg</code> exports do not need Blender. Optional <code>.blend</code> import and <code>.fbx</code> export need a local Blender bridge via <code>BLENDER_BIN</code>.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">How do I use Sculta with Claude Code or Cursor?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Add <code>npx -y -p sculta-3d sculta-mcp --root /path/to/project</code> as a stdio MCP server in your agent's config. It exposes <code>eval</code>, <code>inspect</code>, <code>tx</code>, and <code>export</code>.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is Sculta a full Blender replacement?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">No. Sculta handles headless scripted polyhedral modeling, booleans, previews, and conversion. It has no viewport, rigging, skinning, or animation.</p>
+          </div>
+        </div>
+
+        <h2>The takeaway</h2>
+        <p>Sculta is worth your time if you are handing an agent a 3D task and want a fast, deterministic, watertight result without babysitting Blender. It's a lean test kitchen: you lose the viewport and gain a geometry loop that finishes before your coffee cools.</p>
+
+        <p>Run the flange command above this week, then wire <code>sculta-mcp --root</code> into your coding agent and ask for a five-hole bracket with <code>--critique</code>.</p>
+
+        <p>Links: <a href="https://github.com/wrong-nebula/sculta">wrong-nebula/sculta on GitHub</a>, <a href="https://github.com/wrong-nebula/sculta/blob/main/docs/README.md">docs hub</a>, <a href="https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7">v0.4.7 release notes</a>.</p>
+      </div>
+
+      <footer class="mt-10 border-t border-stone-200 pt-6 dark:border-stone-800">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-sans text-xs font-medium text-stone-500 dark:text-stone-400">Tagged:</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">3D Modeling</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">AI Agents</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">MCP</span>
+          <span class="inline-flex items-center rounded-md bg-stone-100 px-2.5 py-0.5 font-sans text-xs font-medium text-stone-600 dark:bg-stone-800 dark:text-stone-300">Rust</span>
+        </div>
+        <p class="mt-4 font-sans text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+          <strong class="font-semibold text-stone-600 dark:text-stone-300">Image credits:</strong>
+          Hero comparison, four-view studio render, and benchmark chart from the <a href="https://github.com/wrong-nebula/sculta" class="underline underline-offset-2 hover:text-stone-900 dark:hover:text-white">wrong-nebula/sculta README</a> (GPL-3.0-or-later).
+        </p>
+      </footer>
+    </article>
+
+    <nav class="mt-12 border-t border-stone-200 pt-6 font-sans text-sm dark:border-stone-800" aria-label="Post navigation">
+      <a href="/" class="text-stone-500 hover:text-stone-900 dark:hover:text-white">&larr; Back to all posts</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-brand">
+        <a href="/" class="site-footer-logo" aria-label="byteportal.tech - home">Byte<em>Portal</em></a>
+        <p>Honest reviews, head-to-head comparisons, and hands-on tutorials for people who want AI tools to earn their keep.</p>
+      </div>
+      <nav class="footer-col" aria-label="Explore">
+        <p class="footer-label">Explore</p>
+        <a href="/#post-feed">Latest notes</a>
+        <a href="/about/">About</a>
+      </nav>
+      <nav class="footer-col" aria-label="Legal">
+        <p class="footer-label">Legal</p>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+    <div class="site-footer-legal">
+      <span>© 2026 byteportal.tech</span>
+      <span>Tested by hand. Written without fluff.</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js" defer></script>
+  <script src="../../assets/js/main.js" defer></script>
+  <script src="/assets/js/experience.js" defer></script>
+</body>
+</html>
