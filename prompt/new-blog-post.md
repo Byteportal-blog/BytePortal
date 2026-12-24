@@ -76,7 +76,7 @@ Length: 700–1000 words. If it runs longer, cut sections, not detail inside the
 Official product screenshots and docs diagrams do more for trust and search than stock art. They show the real UI, which is what the reader came to see.
 
 - **Where to get them:** the official source link from the Topic, the product's press or brand kit, the docs page, the GitHub README, or the release announcement. Prefer a screenshot of the actual feature over a marketing banner.
-- **Download, never hotlink.** Save into `assets/images/<year>/<slug>/` with a readable kebab-case name (`docs-deploy-panel.png`, not `Screenshot 2026-12-04 at 13.31.22.png`).
+- **Download, never hotlink.** Save into `assets/images/<year>/<slug>/` with a readable kebab-case name (`docs-deploy-panel.png`, not `Screenshot 2026-12-04 at 13.31.22.png`). Use `.jpg` or `.png` only (avoid `.webp`) so Medium's importer and Blogger load every image cleanly.
 - **Check the right to reuse.** Official press assets and docs images are usually fine with credit. If the licence is unclear, do not use the image - draw your own diagram or cut it. A caption credit is attribution, not permission.
 - **Size it once.** Resize to at most 1600 px wide, compress under ~200 KB, and record the real pixel size for the `width`/`height` attributes. Don't upscale a blurry capture.
 - **Every figure needs three things:** a descriptive `alt` (what the image shows, not "screenshot"), a caption that adds information the image does not already say, and a source credit in the caption.

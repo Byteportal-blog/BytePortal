@@ -53,7 +53,7 @@
         <p>For agents, the MCP server is the hook: four tools (<code>eval</code>, <code>inspect</code>, <code>tx</code>, <code>export</code>) in about 900 <code>o200k</code> tokens of schema, with <code>--root</code> to confine file access. Version 0.4.7 shipped on 14 December 2026 with native builds for Linux, macOS, and Windows. License: GPL-3.0-or-later.</p>
 
         <figure class="my-8">
-          <img src="https://www.byteportal.tech/assets/images/2026/sculta/sculta-hero.webp"
+          <img src="https://www.byteportal.tech/assets/images/2026/sculta/sculta-hero.png"
                alt="Sculta comparison graphic showing broken Blender bpy code next to four lines of Sculta-Pipe and six watertight rendered parts"
                width="1600" height="900" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-900">
           <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">Sculta's own side-by-side: Blender 5.3 <code>bpy</code> on the left, a four-line Sculta-Pipe script and six watertight parts on the right. Image: <a href="https://github.com/wrong-nebula/sculta" class="underline underline-offset-2">wrong-nebula/sculta</a> (GPL-3.0).</figcaption>
@@ -82,7 +82,7 @@ query: section(flange, z=0.000): loops=6 area=6.4393 xy=[-2.000,-1.000]..[2.000,
         <p>To wire it into a terminal agent like <a href="https://www.byteportal.tech/blogs/opencode/">OpenCode</a>, add <code>npx -y -p sculta-3d sculta-mcp --root /path/to/project</code> as a stdio MCP server. With <code>strict: true</code>, the agent gets the same compact report.</p>
 
         <figure class="my-8">
-          <img src="https://www.byteportal.tech/assets/images/2026/sculta/sculta-quad_views.webp"
+          <img src="https://www.byteportal.tech/assets/images/2026/sculta/sculta-quad_views.png"
                alt="Four-view studio render of a five-hole flange next to a numbered list of semantic edge selectors and a compact spatial diff readout"
                width="1600" height="840" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-900">
           <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">The built-in four-view renderer shows front, right, top, and isometric views without a GPU. The panel also lists the semantic selectors and the token-light diff an agent reads back. Image: <a href="https://github.com/wrong-nebula/sculta" class="underline underline-offset-2">wrong-nebula/sculta</a> (GPL-3.0).</figcaption>
@@ -141,7 +141,7 @@ query: section(flange, z=0.000): loops=6 area=6.4393 xy=[-2.000,-1.000]..[2.000,
         </div>
 
         <figure class="my-8">
-          <img src="https://www.byteportal.tech/assets/images/2026/sculta/sculta-benchmarks.webp"
+          <img src="https://www.byteportal.tech/assets/images/2026/sculta/sculta-benchmarks.png"
                alt="Benchmark chart comparing Sculta and Blender 5.3 across twelve models, showing lower token counts, higher pass rates, and mean IoU scores"
                width="1600" height="900" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-900">
           <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">Per-model pass rate, volumetric IoU, and token reduction from Sculta's published benchmark. Treat it as a vendor claim until you rerun it on your own hardware. Image: <a href="https://github.com/wrong-nebula/sculta" class="underline underline-offset-2">wrong-nebula/sculta</a> (GPL-3.0).</figcaption>

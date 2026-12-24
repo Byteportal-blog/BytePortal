@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:gd='http://schemas.google.com/g/2005'>
+  <title type='html'>Byte Portal</title>
+  <generator>Blogger</generator>
+  <updated>2026-12-20T15:08:29.000Z</updated>
+  <entry>
+    <category scheme='http://schemas.google.com/g/2005#kind' term='http://schemas.google.com/blogger/2008/kind#post'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Bun'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='TypeScript'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='AOT Compilation'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Standalone Executable'/>
+    <id>tag:blogger.com,1999:blog-8931891139247852068.post-bun-compile</id>
+    <published>2026-12-20T15:08:29.000Z</published>
+    <updated>2026-12-20T15:08:29.000Z</updated>
+    <title type='html'>Compile TypeScript to a Single Binary with bun compile</title>
+    <content type='html'><![CDATA[
+    <div style="padding: 12px 16px; background: #f4f4f5; border-left: 4px solid #18181b; margin-bottom: 24px; font-family: sans-serif;">
+      <strong>Note:</strong> This article was originally published on <a href="https://www.byteportal.tech/blogs/bun-compile/" target="_blank" rel="noopener">BytePortal</a>.
+    </div>
+    
+
+        <p>You finish a small CLI, and then comes the hard part: the install instructions. First Node. Then Bun. Then your package. Three steps before anyone sees your tool work.</p>
+
+        <p><code>bun compile</code> cuts that to one. You hand over a single file and it runs. Bun 1.5, released on 18 December 2026, turns TypeScript and npm packages into a native executable, no Bun needed on the target.</p>
+
+        <!-- Quick Summary Box: answer the search query in the first screen, for readers and AI search extractors -->
+        <div id="quick-answer" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin:24px 0; font-family:sans-serif;">
+          <p class="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <span style="display:inline-block; font-size:18px; color:#059669; margin-right:6px; vertical-align:middle;">✔</span>
+            Quick Summary (The Short Version)
+          </p>
+          <ul class="mt-3 space-y-2 font-sans text-sm text-stone-700 dark:text-stone-300">
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it is:</strong> <code>bun compile</code> is short for <code>bun build --compile --aot</code>. It compiles your code to machine code at build time and attaches it to a copy of the Bun runtime.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it buys you:</strong> one file to ship, faster cold starts (Hono: 9 ms against 104 ms on Node), and less memory.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it costs:</strong> big files (70.4 MB for hello world, 19.4 MB with <code>--trim</code>), an experimental compiler, and builds only for the platform you build on.</span>
+            </li>
+          </ul>
+        </div>
+
+        <h2>What does bun compile actually give you?</h2>
+        <p>One executable file that holds your code, your dependencies, and the runtime.</p>
+
+        <p><code>bun build --compile</code> is the stable one: it bundles your JavaScript into a copy of the Bun binary. <code>bun compile</code> adds <code>--aot</code>, so your program is machine code at build time and starts without parsing source or warming a JIT.</p>
+
+        <pre><code class="language-bash">$ bun compile ./hello.ts --outfile hello
+  [212ms]  bundle  1 module
+   [53ms]   check  1 line
+  [420ms] compile  hello  70.4 MB
+
+$ ./hello
+Hello world!</code></pre>
+
+        <p>That is real output from Bun 1.5.0 on Linux x64. The <code>check</code> line matters: <code>bun compile</code> type checks your TypeScript first, then uses those types to generate faster code. A property read becomes one load from a fixed offset, like a struct field in Go. The compiler is still experimental.</p>
+
+        <h2>How much faster does it start?</h2>
+        <p>Faster, mostly at startup: Bun's benchmarks show compiled servers starting in 9 to 22 ms, against 22 to 103 ms on Bun's JIT and 67 to 140 ms on Node.js.</p>
+
+        <div class="not-prose my-6 overflow-x-auto">
+          <table style="width:100%; border-collapse:collapse; margin:24px 0; font-family:sans-serif; font-size:14px; border:1px solid #e2e8f0;">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Program</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white"><code>bun compile</code></th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Bun (JIT)</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Node.js 26</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Hono</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><strong>9 ms</strong></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">22 ms</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">104 ms</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Express</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><strong>22 ms</strong></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">78 ms</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">112 ms</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">node:http</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><strong>12 ms</strong></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">35 ms</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">67 ms</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Prettier</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><strong>19 ms</strong></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">64 ms</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">101 ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>A normal start parses, interprets, and compiles the hot parts. A compiled binary did that once, at build time. It matters most on cold starts: serverless functions, CLIs, and the first second after a deploy.</p>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/bun-compile/bun-1.5-release.png" alt="Bun 1.5 release card with the text Compile TypeScript to machine code"
+               width="1200" height="630" loading="lazy" decoding="async">
+          <figcaption>Bun 1.5, released 18 December 2026, made ahead-of-time compilation its headline feature. Image: <a href="https://bun.com/blog/bun-v1.5">bun.com</a>.</figcaption>
+        </figure>
+
+        <p>For CLI work, the win is larger: compiling TypeScript 6 and running it against Effect 4.1 takes 5.2 s, against 17.9 s on Bun's JIT and 18.2 s on Node 26.</p>
+
+        <p>The honest catch: after warm-up, a JIT can win. On Bun's own numbers, compiled Express ends up 11% slower than JIT Express, and Fastify 20% slower. AOT is a cold-start and memory play, not a throughput guarantee.</p>
+
+        <h2>How big is the binary?</h2>
+        <p>Large. A hello world is 70.4 MB, because most of the file is the Bun runtime.</p>
+
+        <div class="not-prose my-6 overflow-x-auto">
+          <table style="width:100%; border-collapse:collapse; margin:24px 0; font-family:sans-serif; font-size:14px; border:1px solid #e2e8f0;">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Build</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Hello world</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><code>bun compile</code></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">70.4 MB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Measured</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><code>bun compile --trim</code></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">19.4 MB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Measured</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><code>bun build --compile</code> (JIT)</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">154 MB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Measured</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><code>bun compile --no-compile-runtime</code></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">0.6 MB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Bun docs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><code>--trim</code> removes the Bun and Node.js APIs your program never calls, which is where most of the 51 MB goes. <code>--no-compile-runtime</code> leaves the runtime out entirely, but the target machine then needs the same Bun version. You are trading install steps for download size, usually a good deal.</p>
+
+        <h2>Can you cross-compile, or ship it in a container?</h2>
+        <p>Not with <code>bun compile</code>. It only builds for the platform it runs on, and it says so clearly:</p>
+
+        <pre><code class="language-text">$ bun compile ./hello.ts --target=bun-linux-arm64
+error: bun compile can't cross-compile. It only builds for the platform it runs on
+note: run this on the target platform, or pass --no-aot to bundle your code with the Bun runtime instead, like bun build --compile</code></pre>
+
+        <p>If you need one build machine for several targets, use <code>bun build --compile --target=...</code>. Supported targets include <code>bun-linux-x64</code>, <code>bun-linux-arm64</code>, <code>bun-darwin-arm64</code>, <code>bun-windows-x64</code>, and musl variants like <code>bun-linux-x64-musl</code>.</p>
+
+        <p>A distroless container works because it has glibc. <code>FROM scratch</code> does not: the binary needs <code>libc</code>, <code>libm</code>, and the loader, and fails with <code>exec /server: no such file or directory</code>. On Alpine, build with a musl target. For a VPS, <a href="https://www.byteportal.tech/blogs/dokploy/">Dokploy</a> turns the server into a deploy target.</p>
+
+        <h2>What breaks?</h2>
+        <p>Anything that loads code at runtime, and any code the compiler cannot see through.</p>
+
+        <p>Type errors stop the build. Bun writes no executable and exits with code 1:</p>
+
+        <pre><code class="language-text">$ bun compile ./wrong.ts
+1 | const port: number = "3000";
+          ^
+error: TS2322: Type 'string' is not assignable to type 'number'.
+    at ./wrong.ts:1:7</code></pre>
+
+        <ul>
+          <li><strong>Type errors fail the build.</strong> JavaScript files are not type checked, but a syntax error still stops it.</li>
+          <li><strong>Dynamic imports are limited.</strong> <code>import()</code> only loads code that was in the build, unless you pass <code>--aot-allow-code-from-disk</code>.</li>
+          <li><strong>Runtime files are missing.</strong> Files read with <code>node:fs</code> or <code>Bun.file()</code> are not embedded. Use <code>--asset</code>.</li>
+          <li><strong>Some packages break.</strong> Replacing built-ins or hooking the module loader is not allowed, so OpenTelemetry auto-instrumentation fails.</li>
+          <li><strong>Untyped code can be slower.</strong> A warm JIT beats AOT on <code>eval</code>, <code>new Function</code>, and loose JavaScript.</li>
+          <li><strong>Builds are slower, with no cache.</strong> <code>--explain</code> lists lines that compiled to a slow path, worst first.</li>
+        </ul>
+
+        <p>If you like speed-versus-memory stories, <a href="https://www.byteportal.tech/blogs/rscode-vs-vscode/">RSCode vs VS Code</a> is the same trade in an editor.</p>
+
+        <h2>Do you still need bun build?</h2>
+        <p>Yes, for anything that is not an executable.</p>
+
+        <p>Strip <code>--compile</code> and you have Bun's native bundler. It bundles TypeScript, JSX, CSS, and HTML for browsers and servers, with watch mode, code splitting, minification, sourcemaps, plugins, and a <code>Bun.build()</code> API:</p>
+
+        <pre><code class="language-bash">$ bun build ./index.tsx --outdir ./out --minify</code></pre>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/bun-compile/bundler-speed.png" alt="Bar chart of bundling 10 copies of three.js: Bun 0.17 seconds, esbuild 0.30, rspack 4.45, Parcel 2 26.32, Rollup with Terser 32.00, Webpack 5 38.02"
+               width="1600" height="638" loading="lazy" decoding="async">
+          <figcaption>Bun's official bundler benchmark: 10 copies of three.js, with sourcemaps and minification. Image: <a href="https://bun.com/docs/bundler">Bun docs</a>.</figcaption>
+        </figure>
+
+        <p>On that benchmark, Bun finishes in 0.17 s, esbuild in 0.30 s, and Webpack 5 in 38.02 s. Speed is the whole pitch of <code>bun build</code>, and the numbers back it up.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">What is the difference between bun compile and bun build --compile?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400"><code>bun build --compile</code> bundles your JavaScript into a copy of the Bun runtime. It is stable, runs with the JIT, and can cross-compile. <code>bun compile</code> adds <code>--aot</code>, compiling to machine code for faster startup and less memory.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Can a bun executable run on Alpine Linux?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes, if you build for musl. <code>bun build --compile --target=bun-linux-x64-musl</code> cross-compiles; <code>bun compile</code> has to run on the target platform. A <code>FROM scratch</code> image fails because the binary needs libc and the loader.</p>
+          </div>
+        </div>
+
+        <h2>The takeaway</h2>
+        <p><code>bun compile</code> trades a fat download and a slow build for faster starts and less memory. Good trade for CLIs, serverless functions, and anything with a cold start.</p>
+
+        <p>Try it this week. Take a CLI you have, run <code>bun compile --trim ./cli.ts</code>, check <code>ls -lh</code>, and time it against <code>bun run ./cli.ts</code>.</p>
+
+        <p>Links: <a href="https://bun.com/docs/compiler/aot">AOT compiler docs</a>, <a href="https://bun.com/docs/compiler/executables">executables docs</a>, <a href="https://bun.com/docs/bundler">bundler docs</a>, <a href="https://bun.com/blog/bun-v1.5">Bun 1.5 release notes</a>, <a href="https://github.com/oven-sh/bun">the source on GitHub</a>.</p>
+      ]]></content>
+    <author>
+      <name>Byte Portal</name>
+    </author>
+  </entry>
+</feed>

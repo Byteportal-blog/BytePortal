@@ -1,0 +1,587 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:gd='http://schemas.google.com/g/2005'>
+  <title type='html'>Byte Portal</title>
+  <generator>Blogger</generator>
+  <updated>2026-12-24T06:54:00.000Z</updated>
+  <entry>
+    <category scheme='http://schemas.google.com/g/2005#kind' term='http://schemas.google.com/blogger/2008/kind#post'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Bun'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='TypeScript'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='AOT Compilation'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Standalone Executable'/>
+    <id>tag:blogger.com,1999:blog-8931891139247852068.post-bun-compile</id>
+    <published>2026-12-20T15:08:29.000Z</published>
+    <updated>2026-12-20T15:08:29.000Z</updated>
+    <title type='html'>Compile TypeScript to a Single Binary with bun compile</title>
+    <content type='html'><![CDATA[
+    <div style="padding: 12px 16px; background: #f4f4f5; border-left: 4px solid #18181b; margin-bottom: 24px; font-family: sans-serif;">
+      <strong>Note:</strong> This article was originally published on <a href="https://www.byteportal.tech/blogs/bun-compile/" target="_blank" rel="noopener">BytePortal</a>.
+    </div>
+    
+
+        <p>You finish a small CLI, and then comes the hard part: the install instructions. First Node. Then Bun. Then your package. Three steps before anyone sees your tool work.</p>
+
+        <p><code>bun compile</code> cuts that to one. You hand over a single file and it runs. Bun 1.5, released on 18 December 2026, turns TypeScript and npm packages into a native executable, no Bun needed on the target.</p>
+
+        <!-- Quick Summary Box: answer the search query in the first screen, for readers and AI search extractors -->
+        <div id="quick-answer" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin:24px 0; font-family:sans-serif;">
+          <p class="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <span style="display:inline-block; font-size:18px; color:#059669; margin-right:6px; vertical-align:middle;">✔</span>
+            Quick Summary (The Short Version)
+          </p>
+          <ul class="mt-3 space-y-2 font-sans text-sm text-stone-700 dark:text-stone-300">
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it is:</strong> <code>bun compile</code> is short for <code>bun build --compile --aot</code>. It compiles your code to machine code at build time and attaches it to a copy of the Bun runtime.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it buys you:</strong> one file to ship, faster cold starts (Hono: 9 ms against 104 ms on Node), and less memory.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it costs:</strong> big files (70.4 MB for hello world, 19.4 MB with <code>--trim</code>), an experimental compiler, and builds only for the platform you build on.</span>
+            </li>
+          </ul>
+        </div>
+
+        <h2>What does bun compile actually give you?</h2>
+        <p>One executable file that holds your code, your dependencies, and the runtime.</p>
+
+        <p><code>bun build --compile</code> is the stable one: it bundles your JavaScript into a copy of the Bun binary. <code>bun compile</code> adds <code>--aot</code>, so your program is machine code at build time and starts without parsing source or warming a JIT.</p>
+
+        <pre><code class="language-bash">$ bun compile ./hello.ts --outfile hello
+  [212ms]  bundle  1 module
+   [53ms]   check  1 line
+  [420ms] compile  hello  70.4 MB
+
+$ ./hello
+Hello world!</code></pre>
+
+        <p>That is real output from Bun 1.5.0 on Linux x64. The <code>check</code> line matters: <code>bun compile</code> type checks your TypeScript first, then uses those types to generate faster code. A property read becomes one load from a fixed offset, like a struct field in Go. The compiler is still experimental.</p>
+
+        <h2>How much faster does it start?</h2>
+        <p>Faster, mostly at startup: Bun's benchmarks show compiled servers starting in 9 to 22 ms, against 22 to 103 ms on Bun's JIT and 67 to 140 ms on Node.js.</p>
+
+        <div class="not-prose my-6 overflow-x-auto">
+          <table style="width:100%; border-collapse:collapse; margin:24px 0; font-family:sans-serif; font-size:14px; border:1px solid #e2e8f0;">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Program</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white"><code>bun compile</code></th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Bun (JIT)</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Node.js 26</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Hono</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><strong>9 ms</strong></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">22 ms</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">104 ms</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Express</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><strong>22 ms</strong></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">78 ms</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">112 ms</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">node:http</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><strong>12 ms</strong></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">35 ms</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">67 ms</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Prettier</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><strong>19 ms</strong></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">64 ms</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">101 ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>A normal start parses, interprets, and compiles the hot parts. A compiled binary did that once, at build time. It matters most on cold starts: serverless functions, CLIs, and the first second after a deploy.</p>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/bun-compile/bun-1.5-release.png" alt="Bun 1.5 release card with the text Compile TypeScript to machine code"
+               width="1200" height="630" loading="lazy" decoding="async">
+          <figcaption>Bun 1.5, released 18 December 2026, made ahead-of-time compilation its headline feature. Image: <a href="https://bun.com/blog/bun-v1.5">bun.com</a>.</figcaption>
+        </figure>
+
+        <p>For CLI work, the win is larger: compiling TypeScript 6 and running it against Effect 4.1 takes 5.2 s, against 17.9 s on Bun's JIT and 18.2 s on Node 26.</p>
+
+        <p>The honest catch: after warm-up, a JIT can win. On Bun's own numbers, compiled Express ends up 11% slower than JIT Express, and Fastify 20% slower. AOT is a cold-start and memory play, not a throughput guarantee.</p>
+
+        <h2>How big is the binary?</h2>
+        <p>Large. A hello world is 70.4 MB, because most of the file is the Bun runtime.</p>
+
+        <div class="not-prose my-6 overflow-x-auto">
+          <table style="width:100%; border-collapse:collapse; margin:24px 0; font-family:sans-serif; font-size:14px; border:1px solid #e2e8f0;">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Build</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Hello world</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><code>bun compile</code></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">70.4 MB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Measured</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><code>bun compile --trim</code></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">19.4 MB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Measured</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><code>bun build --compile</code> (JIT)</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">154 MB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Measured</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3"><code>bun compile --no-compile-runtime</code></td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">0.6 MB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Bun docs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><code>--trim</code> removes the Bun and Node.js APIs your program never calls, which is where most of the 51 MB goes. <code>--no-compile-runtime</code> leaves the runtime out entirely, but the target machine then needs the same Bun version. You are trading install steps for download size, usually a good deal.</p>
+
+        <h2>Can you cross-compile, or ship it in a container?</h2>
+        <p>Not with <code>bun compile</code>. It only builds for the platform it runs on, and it says so clearly:</p>
+
+        <pre><code class="language-text">$ bun compile ./hello.ts --target=bun-linux-arm64
+error: bun compile can't cross-compile. It only builds for the platform it runs on
+note: run this on the target platform, or pass --no-aot to bundle your code with the Bun runtime instead, like bun build --compile</code></pre>
+
+        <p>If you need one build machine for several targets, use <code>bun build --compile --target=...</code>. Supported targets include <code>bun-linux-x64</code>, <code>bun-linux-arm64</code>, <code>bun-darwin-arm64</code>, <code>bun-windows-x64</code>, and musl variants like <code>bun-linux-x64-musl</code>.</p>
+
+        <p>A distroless container works because it has glibc. <code>FROM scratch</code> does not: the binary needs <code>libc</code>, <code>libm</code>, and the loader, and fails with <code>exec /server: no such file or directory</code>. On Alpine, build with a musl target. For a VPS, <a href="https://www.byteportal.tech/blogs/dokploy/">Dokploy</a> turns the server into a deploy target.</p>
+
+        <h2>What breaks?</h2>
+        <p>Anything that loads code at runtime, and any code the compiler cannot see through.</p>
+
+        <p>Type errors stop the build. Bun writes no executable and exits with code 1:</p>
+
+        <pre><code class="language-text">$ bun compile ./wrong.ts
+1 | const port: number = "3000";
+          ^
+error: TS2322: Type 'string' is not assignable to type 'number'.
+    at ./wrong.ts:1:7</code></pre>
+
+        <ul>
+          <li><strong>Type errors fail the build.</strong> JavaScript files are not type checked, but a syntax error still stops it.</li>
+          <li><strong>Dynamic imports are limited.</strong> <code>import()</code> only loads code that was in the build, unless you pass <code>--aot-allow-code-from-disk</code>.</li>
+          <li><strong>Runtime files are missing.</strong> Files read with <code>node:fs</code> or <code>Bun.file()</code> are not embedded. Use <code>--asset</code>.</li>
+          <li><strong>Some packages break.</strong> Replacing built-ins or hooking the module loader is not allowed, so OpenTelemetry auto-instrumentation fails.</li>
+          <li><strong>Untyped code can be slower.</strong> A warm JIT beats AOT on <code>eval</code>, <code>new Function</code>, and loose JavaScript.</li>
+          <li><strong>Builds are slower, with no cache.</strong> <code>--explain</code> lists lines that compiled to a slow path, worst first.</li>
+        </ul>
+
+        <p>If you like speed-versus-memory stories, <a href="https://www.byteportal.tech/blogs/rscode-vs-vscode/">RSCode vs VS Code</a> is the same trade in an editor.</p>
+
+        <h2>Do you still need bun build?</h2>
+        <p>Yes, for anything that is not an executable.</p>
+
+        <p>Strip <code>--compile</code> and you have Bun's native bundler. It bundles TypeScript, JSX, CSS, and HTML for browsers and servers, with watch mode, code splitting, minification, sourcemaps, plugins, and a <code>Bun.build()</code> API:</p>
+
+        <pre><code class="language-bash">$ bun build ./index.tsx --outdir ./out --minify</code></pre>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/bun-compile/bundler-speed.png" alt="Bar chart of bundling 10 copies of three.js: Bun 0.17 seconds, esbuild 0.30, rspack 4.45, Parcel 2 26.32, Rollup with Terser 32.00, Webpack 5 38.02"
+               width="1600" height="638" loading="lazy" decoding="async">
+          <figcaption>Bun's official bundler benchmark: 10 copies of three.js, with sourcemaps and minification. Image: <a href="https://bun.com/docs/bundler">Bun docs</a>.</figcaption>
+        </figure>
+
+        <p>On that benchmark, Bun finishes in 0.17 s, esbuild in 0.30 s, and Webpack 5 in 38.02 s. Speed is the whole pitch of <code>bun build</code>, and the numbers back it up.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">What is the difference between bun compile and bun build --compile?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400"><code>bun build --compile</code> bundles your JavaScript into a copy of the Bun runtime. It is stable, runs with the JIT, and can cross-compile. <code>bun compile</code> adds <code>--aot</code>, compiling to machine code for faster startup and less memory.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Can a bun executable run on Alpine Linux?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes, if you build for musl. <code>bun build --compile --target=bun-linux-x64-musl</code> cross-compiles; <code>bun compile</code> has to run on the target platform. A <code>FROM scratch</code> image fails because the binary needs libc and the loader.</p>
+          </div>
+        </div>
+
+        <h2>The takeaway</h2>
+        <p><code>bun compile</code> trades a fat download and a slow build for faster starts and less memory. Good trade for CLIs, serverless functions, and anything with a cold start.</p>
+
+        <p>Try it this week. Take a CLI you have, run <code>bun compile --trim ./cli.ts</code>, check <code>ls -lh</code>, and time it against <code>bun run ./cli.ts</code>.</p>
+
+        <p>Links: <a href="https://bun.com/docs/compiler/aot">AOT compiler docs</a>, <a href="https://bun.com/docs/compiler/executables">executables docs</a>, <a href="https://bun.com/docs/bundler">bundler docs</a>, <a href="https://bun.com/blog/bun-v1.5">Bun 1.5 release notes</a>, <a href="https://github.com/oven-sh/bun">the source on GitHub</a>.</p>
+      ]]></content>
+    <author>
+      <name>Byte Portal</name>
+    </author>
+  </entry>
+  <entry>
+    <category scheme='http://schemas.google.com/g/2005#kind' term='http://schemas.google.com/blogger/2008/kind#post'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='RustyFiles'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Windows 11'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Rust'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='File Manager'/>
+    <id>tag:blogger.com,1999:blog-8931891139247852068.post-rustyfiles</id>
+    <published>2026-12-19T13:01:23.000Z</published>
+    <updated>2026-12-19T13:01:23.000Z</updated>
+    <title type='html'>RustyFiles: Free File Explorer Alternative for Windows 11</title>
+    <content type='html'><![CDATA[
+    <div style="padding: 12px 16px; background: #f4f4f5; border-left: 4px solid #18181b; margin-bottom: 24px; font-family: sans-serif;">
+      <strong>Note:</strong> This article was originally published on <a href="https://www.byteportal.tech/blogs/rustyfiles/" target="_blank" rel="noopener">BytePortal</a>.
+    </div>
+    
+
+        <p>RustyFiles is a free, open-source file manager for Windows 11 and macOS, written from scratch in Rust. It keeps disk work off the window thread, so a 100,000-file folder opens in 101 ms. Version 1.3.1 shipped on 19 December 2026.</p>
+
+        <div id="quick-answer" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin:24px 0; font-family:sans-serif;">
+          <p class="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <span style="display:inline-block; font-size:18px; color:#059669; margin-right:6px; vertical-align:middle;">✔</span>
+            Quick Summary (The Short Version)
+          </p>
+          <ul class="mt-3 space-y-2 font-sans text-sm text-stone-700 dark:text-stone-300">
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What is it?</strong> A free, MIT-licensed File Explorer replacement in Rust for Windows 11, plus a macOS 26 beta and early Linux build.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>Why it stands out:</strong> It opens 100,000 files in 101 ms, copies small files 17× faster, and adds tabs, dual panes, archives as folders and Space-bar previews.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>Where it stops:</strong> The Windows installer is unsigned, so SmartScreen warns. macOS misses DirectLook; Ferry, Dock and Linux are experimental.</span>
+            </li>
+          </ul>
+        </div>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/rustyfiles/rustyfiles-projects.png"
+               alt="RustyFiles main window showing a Projects folder in details view with sidebar, tabs, and file list over a glass background"
+               width="1320" height="568" loading="lazy" decoding="async">
+          <figcaption>The main window in details view. Image: <a href="https://rustyfiles.com/">RustyFiles</a>.</figcaption>
+        </figure>
+
+        <h2>What is RustyFiles really?</h2>
+        <p>RustyFiles is a desktop file manager built to replace File Explorer for everyday work. It is written from scratch in Rust and drawn on the GPU, with a CPU fallback when a game takes the GPU. It is MIT licensed and maintained by Özer Güzel.</p>
+        <p>This is a docs-first review: I read the official site, feature list, GitHub README and 1.3.1 notes rather than installing it on Windows 11. It is its own app, not an Explorer add-on. You can optionally make it your default file manager, so folders, Win+E and the Recycle Bin open there; uninstalling restores Explorer. For more Rust-native rewrites, see <a href="https://www.byteportal.tech/blogs/rscode-vs-vscode/">RSCode</a> and <a href="https://www.byteportal.tech/blogs/lightcraft/">LightCraft</a>.</p>
+
+        <h2>How fast is it, and what do the numbers prove?</h2>
+        <p>On the project's benchmark machine, RustyFiles opened a 100,000-file folder in 101 ms while running in the background. File Explorer took 1.15 s, Files 4.3 took 3.96 s and Arke 0.12 took 111 ms. From a cold start, RustyFiles took 237 ms.</p>
+        <div class="not-prose my-6 overflow-x-auto">
+          <table style="width:100%; border-collapse:collapse; margin:24px 0; font-family:sans-serif; font-size:14px; border:1px solid #e2e8f0;">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Test</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">RustyFiles</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">File Explorer</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Others</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Open 100,000 files</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">101 ms</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">1.15 s</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Files 3.96 s; Arke 111 ms</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Private memory</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">52 MB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">87 MB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Files 278 MB</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Copy 10,000 small files</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">1.0 s</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">17.0 s</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Those numbers come from one machine: Ryzen 7 9800X3D, 32 GB RAM, NVMe SSD, Windows 11, median of three runs in December 2026. The same test ships under Settings › Speed test, so you can check your own PC. Note the ceiling: one 4.3 GB file took 1.53 s versus 1.92 s for Windows, because large sequential copies are limited by the disk.</p>
+
+        <h2>Which features change how you work?</h2>
+        <p>The speed gets attention, but the workflow features are why you stay. Tabs can be dragged into a new window or saved as named sessions. Dual pane puts two folders side by side and compares them with Shift+F2.</p>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/rustyfiles/rustyfiles-dual-pane.png"
+               alt="RustyFiles showing two file panes side by side, with the Projects folder on the left and files on the right"
+               width="1296" height="768" loading="lazy" decoding="async">
+          <figcaption>Dual pane with two folders side by side. Image: <a href="https://rustyfiles.com/features">RustyFiles features</a>.</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>Archives open like folders:</strong> ZIP, 7z, RAR, tar, tar.zst and ISO, including password-protected ones; edit ZIP, 7z and tar in place.</li>
+          <li><strong>DirectLook previews:</strong> press Space to preview video, audio, images, PDFs, code and archives in a separate process; it can also serve Explorer.</li>
+          <li><strong>Daily tools:</strong> command palette (Ctrl+Shift+P), bulk rename, colour tags, Git status column, folder sizes, disk usage treemap, FTP/SFTP and network shares.</li>
+          <li><strong>Extras:</strong> right-click Convert, add-ons HyperDownload, HyperTask and inalterm, plus 49 languages.</li>
+        </ul>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/rustyfiles/rustyfiles-photos.png"
+               alt="RustyFiles Photos folder in grid view with an image selected and its details in the preview pane on the right"
+               width="1296" height="768" loading="lazy" decoding="async">
+          <figcaption>Photos view with the preview pane showing dimensions and metadata. Image: <a href="https://rustyfiles.com/features">RustyFiles features</a>.</figcaption>
+        </figure>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/rustyfiles/rustyfiles-archives.png"
+               alt="RustyFiles browsing the contents of photos-2026.zip as a normal folder with image files and a raw subfolder"
+               width="1296" height="768" loading="lazy" decoding="async">
+          <figcaption>A ZIP opened like any other folder. Image: <a href="https://rustyfiles.com/features">RustyFiles features</a>.</figcaption>
+        </figure>
+
+        <h2>How do I install it safely?</h2>
+        <p>Download from the official site or GitHub Releases and run the installer. No administrator rights are needed. Scoop users can install it from the official bucket:</p>
+        <pre><code class="language-text">scoop bucket add rustyfiles https://github.com/gelenmedya/scoop-rustyfiles
+scoop install rustyfiles/rustyfiles</code></pre>
+        <p>Windows will probably warn you. RustyFiles is not code-signed yet, so SmartScreen may show a warning: choose "More info", then "Run anyway". The macOS beta is signed and notarized by Apple; open the DMG and drag RustyFiles to Applications. Version 1.3.1 asks once on a new install before changing how folders open.</p>
+
+        <h2>What breaks, and where does it stop?</h2>
+        <p>Two things will bite you before the features do: trust prompts and platform gaps.</p>
+        <ul>
+          <li><strong>Antivirus false positives:</strong> Defender may flag the installer as a trojan. The project calls it a false positive about its launcher; SignPath Foundation code signing is still pending.</li>
+          <li><strong>Fake download sites:</strong> Use only rustyfiles.com, GitHub Releases, winget, Scoop or SourceForge. rustyfiles.org is not theirs and served a copy with a hidden crypto miner.</li>
+          <li><strong>macOS beta limits:</strong> Needs macOS 26 (Tahoe). Dock, desktop, HyperSearch and DirectLook stay Windows-only; HyperDownload for Mac comes later.</li>
+          <li><strong>Experimental parts:</strong> Ferry, Dock, Start, desktop, HyperGlass and shell mode are off by default; the Linux build is early.</li>
+          <li><strong>Benchmark context:</strong> Published numbers come from one high-end desktop; slow drives and network shares will feel slower.</li>
+        </ul>
+
+        <figure>
+          <img src="https://www.byteportal.tech/assets/images/2026/rustyfiles/rustyfiles-ferry.png"
+               alt="RustyFiles Settings › Ferry showing nearby devices, an incoming file offer, and a transfer at 61 percent"
+               width="1600" height="875" loading="lazy" decoding="async">
+          <figcaption>Ferry sends files directly over the local network; devices shown are illustrative. Image: <a href="https://rustyfiles.com/">RustyFiles</a>.</figcaption>
+        </figure>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is RustyFiles free?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes. It is MIT licensed, with no account or ads mentioned on its site. The source is on GitHub and sponsorship is optional.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is RustyFiles safe to install?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">It is open source, but the Windows installer is unsigned, so SmartScreen may warn. Download only from rustyfiles.com, GitHub Releases, winget, Scoop or SourceForge.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Does RustyFiles work on macOS?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes, in beta, for macOS 26 on Apple silicon or Intel. It is signed and notarized, but DirectLook, Dock and HyperSearch stay Windows-only.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Can it replace File Explorer?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes. Settings › Advanced › Set as default file manager makes folders, Win+E and the Recycle Bin open in RustyFiles; uninstalling restores Explorer.</p>
+          </div>
+        </div>
+
+        <h2>Takeaway</h2>
+        <p>RustyFiles attacks the real annoyance of File Explorer: waiting. If you spend your day in Explorer on Windows 11, install it this week, open your biggest folder and run the built-in speed test. Then decide whether an unsigned installer matters more than the seconds you get back.</p>
+        <ul>
+          <li><a href="https://rustyfiles.com/">RustyFiles official site</a> - downloads and overview</li>
+          <li><a href="https://rustyfiles.com/features">RustyFiles features</a> - all 467 features and shortcuts</li>
+          <li><a href="https://github.com/gelenmedya/rustyfiles">GitHub repository</a> - source, README and benchmarks</li>
+        </ul>
+
+      ]]></content>
+    <author>
+      <name>Byte Portal</name>
+    </author>
+  </entry>
+  <entry>
+    <category scheme='http://schemas.google.com/g/2005#kind' term='http://schemas.google.com/blogger/2008/kind#post'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='3D Modeling'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='AI Agents'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='MCP'/>
+    <category scheme='http://www.blogger.com/atom/ns#' term='Rust'/>
+    <id>tag:blogger.com,1999:blog-8931891139247852068.post-sculta</id>
+    <published>2026-12-23T14:54:30.000Z</published>
+    <updated>2026-12-23T14:54:30.000Z</updated>
+    <title type='html'>3D Modeling for AI Agents: Sculta vs Headless Blender</title>
+    <content type='html'><![CDATA[
+    <div style="padding: 12px 16px; background: #f4f4f5; border-left: 4px solid #18181b; margin-bottom: 24px; font-family: sans-serif;">
+      <strong>Note:</strong> This article was originally published on <a href="https://www.byteportal.tech/blogs/sculta/" target="_blank" rel="noopener">BytePortal</a>.
+    </div>
+    
+
+        <p>You ask your coding agent for a simple mounting flange. It writes Python, launches Blender, and guesses which vertex is edge 31. Twenty seconds later you have a broken mesh and a 953 MB dependency.</p>
+
+        <p><strong>Sculta</strong> is a small pure-Rust answer. At v0.4.7, it turns a short script into a watertight 3D mesh in milliseconds, with no GPU and no Blender install.</p>
+
+        <!-- Quick Summary Box: answer the search query in the first screen, for readers and AI search extractors -->
+        <div id="quick-answer" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin:24px 0; font-family:sans-serif;">
+          <p class="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-300">
+            <span style="display:inline-block; font-size:18px; color:#059669; margin-right:6px; vertical-align:middle;">✔</span>
+            Quick Summary (The Short Version)
+          </p>
+          <ul class="mt-3 space-y-2 font-sans text-sm text-stone-700 dark:text-stone-300">
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it is:</strong> A headless 3D modeling engine for AI agents: ~1.7 MB native or ~0.8 MB WebAssembly, driven by CLI, JavaScript, or MCP.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>What it does for you:</strong> Turns Sculta-Pipe scripts into watertight solids and exports GLB, STL, 3MF, STEP, PNG renders, and SVG blueprints with strict checks on by default.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-stone-400 dark:text-stone-500">•</span>
+              <span><strong>Where it stops:</strong> No viewport, rigging, or animation. Some formats still need Blender, and the speed claims are the project's own benchmarks.</span>
+            </li>
+          </ul>
+        </div>
+
+        <h2>What is Sculta really?</h2>
+        <p>Sculta is a headless 3D modeling engine, which means it has no graphical interface. You describe geometry in Sculta-Pipe, a declarative language where operations chain with <code>|</code> and selectors like <code>vertical</code> and <code>top_rim</code> address edges by meaning, not index.</p>
+
+        <p>The Rust kernel runs booleans, bevels, shell, loft, threads, text, and smooth SDF blends on the CPU. Every edit is checked for a closed surface (<code>WT=ok</code>), zero non-manifold edges (<code>NM=0</code>), finite vertices, and non-zero volume. A failed edit rolls the scene back.</p>
+
+        <p>For agents, the MCP server is the hook: four tools (<code>eval</code>, <code>inspect</code>, <code>tx</code>, <code>export</code>) in about 900 <code>o200k</code> tokens of schema, with <code>--root</code> to confine file access. Version 0.4.7 shipped on 14 December 2026 with native builds for Linux, macOS, and Windows. License: GPL-3.0-or-later.</p>
+
+        <figure class="my-8">
+          <img src="https://www.byteportal.tech/assets/images/2026/sculta/sculta-hero.png"
+               alt="Sculta comparison graphic showing broken Blender bpy code next to four lines of Sculta-Pipe and six watertight rendered parts"
+               width="1600" height="900" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-900">
+          <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">Sculta's own side-by-side: Blender 5.3 <code>bpy</code> on the left, a four-line Sculta-Pipe script and six watertight parts on the right. Image: <a href="https://github.com/wrong-nebula/sculta" class="underline underline-offset-2">wrong-nebula/sculta</a> (GPL-3.0).</figcaption>
+        </figure>
+
+        <h2>How do you model a part with an AI agent?</h2>
+        <p>The fastest way to try it is npm, which needs Node.js 18+. Here is the official quickstart flange, run with <code>sculta-3d@0.4.7</code> on my machine:</p>
+
+        <pre><code class="language-bash">npx -y sculta-3d@0.4.7 eval --strict \
+  --out flange.glb --render flange.png --draw flange.svg &lt;&lt;'EOF'
+flange = box(4, 2, 0.4)
+  | mat("brushed_steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+  | cut(cyl(0.5, 1))
+  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])
+section(flange, 0.0)
+EOF</code></pre>
+
+        <p>The output was four lines, one 21 KB GLB, one 32 KB PNG, and one 79 KB SVG:</p>
+
+        <pre><code class="language-text">OK [171.67ms] parts=1
+- flange: V=328 F=672 WT=ok NM=0 B=0 g=5 vol=2.576 bbox=[-2.00,-1.00,-0.20]..[2.00,1.00,0.20] size=[4.00,2.00,0.40]
+query: section(flange, z=0.000): loops=6 area=6.4393 xy=[-2.000,-1.000]..[2.000,1.000] size=[4.000,2.000]</code></pre>
+
+        <p>That 171 ms includes npx startup on my Linux machine; the repo's benchmark reports 15.3 ms for cold-start eval plus GLB export. Either way, an agent can retry a failed boolean without breaking flow.</p>
+
+        <p>To wire it into a terminal agent like <a href="https://www.byteportal.tech/blogs/opencode/">OpenCode</a>, add <code>npx -y -p sculta-3d sculta-mcp --root /path/to/project</code> as a stdio MCP server. With <code>strict: true</code>, the agent gets the same compact report.</p>
+
+        <figure class="my-8">
+          <img src="https://www.byteportal.tech/assets/images/2026/sculta/sculta-quad_views.png"
+               alt="Four-view studio render of a five-hole flange next to a numbered list of semantic edge selectors and a compact spatial diff readout"
+               width="1600" height="840" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-900">
+          <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">The built-in four-view renderer shows front, right, top, and isometric views without a GPU. The panel also lists the semantic selectors and the token-light diff an agent reads back. Image: <a href="https://github.com/wrong-nebula/sculta" class="underline underline-offset-2">wrong-nebula/sculta</a> (GPL-3.0).</figcaption>
+        </figure>
+
+        <h2>How does it compare to headless Blender?</h2>
+        <p>Sculta is much smaller and faster for scripted, watertight parts, but it is not a full Blender replacement. These numbers come from the project's own 12-model, 9-lab benchmark against headless Blender 5.3 (<code>bpy</code>):</p>
+
+        <div class="not-prose my-6 overflow-x-auto">
+          <table style="width:100%; border-collapse:collapse; margin:24px 0; font-family:sans-serif; font-size:14px; border:1px solid #e2e8f0;">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Metric</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Headless Blender 5.3</th>
+                <th style="border:1px solid #e2e8f0; padding:12px 14px; background:#f1f5f9; text-align:left;" class="py-2 px-3 font-semibold text-stone-900 dark:text-white">Sculta v0.4.7</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Cold-start eval + GLB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">1,306.8 ms</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">15.3 ms (8-model suite)</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Pass@3 (12 models)</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">79.1%</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">95.5%</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Completion tokens</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">294,661</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">84,551 (3.49× fewer)</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Install footprint</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">953 MB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">~1.7 MB native / ~0.8 MB WASM</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Peak memory RSS</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">223 MB</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">~6–14 MB</td>
+              </tr>
+              <tr class="border-b border-stone-200 dark:border-stone-800">
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Best for</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Full DCC work, modifiers, animation, .blend</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Agent loops, parametric solids, fast exports</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Weak spot</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">Heavy, slow cold start, brittle bpy indices</td>
+                <td style="border:1px solid #e2e8f0; padding:12px 14px; text-align:left;" class="py-2 px-3">No viewport or rigging; early 0.x; some formats need Blender</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="my-8">
+          <img src="https://www.byteportal.tech/assets/images/2026/sculta/sculta-benchmarks.png"
+               alt="Benchmark chart comparing Sculta and Blender 5.3 across twelve models, showing lower token counts, higher pass rates, and mean IoU scores"
+               width="1600" height="900" loading="lazy" decoding="async" class="rounded-xl border border-stone-200 dark:border-stone-900">
+          <figcaption class="mt-2 text-center font-sans text-xs text-stone-500">Per-model pass rate, volumetric IoU, and token reduction from Sculta's published benchmark. Treat it as a vendor claim until you rerun it on your own hardware. Image: <a href="https://github.com/wrong-nebula/sculta" class="underline underline-offset-2">wrong-nebula/sculta</a> (GPL-3.0).</figcaption>
+        </figure>
+
+        <h2>What breaks or gets in the way?</h2>
+        <p>Strict mode is the first surprise: it fails loudly instead of handing you a bad mesh. If a boolean shifts a tool vertex, evaluation rolls back, exits with code 3, and writes no output. Use <code>--no-strict</code> or a checkpoint to inspect.</p>
+
+        <ul>
+          <li><strong>Two formats still want Blender.</strong> <code>.blend</code> import and <code>.fbx</code> export use a local Blender bridge via <code>BLENDER_BIN</code>. <code>.step</code> import needs <code>sculta-cad convert</code>.</li>
+          <li><strong>Hard limits per eval.</strong> 4,096 statements (1,024 on <code>sculta-server</code>), 200,000 faces per part, 512 items per boolean batch, and <code>subsurf</code> capped at level 4.</li>
+          <li><strong>No viewport, rigging, skinning, or animation.</strong> The roadmap pushes a PBR renderer and rigging into separate apps.</li>
+          <li><strong>Early 0.x software.</strong> PRs are disabled in favor of issues, and the README warns that sites like <code>sculta.cc</code> are unaffiliated. Pin your version.</li>
+        </ul>
+
+        <p>It is not a CAD GUI or a sculpting tool. It is a deterministic mesh kernel for scripts and agents. For browser-first 3D scenes, see <a href="https://www.byteportal.tech/blogs/spline-ai/">Spline AI</a>.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is Sculta free to use?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Yes. Sculta is GPL-3.0-or-later, distributed via GitHub Releases and the <code>sculta-3d</code> npm package. The README warns that sites like <code>sculta.cc</code> are unaffiliated.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Does Sculta need a GPU or Blender?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">No GPU is needed; renders and SVG blueprints run on the CPU, and core modeling plus <code>.glb</code>, <code>.stl</code>, <code>.3mf</code>, <code>.step</code>, <code>.png</code>, and <code>.svg</code> exports do not need Blender. Optional <code>.blend</code> import and <code>.fbx</code> export need a local Blender bridge via <code>BLENDER_BIN</code>.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">How do I use Sculta with Claude Code or Cursor?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">Add <code>npx -y -p sculta-3d sculta-mcp --root /path/to/project</code> as a stdio MCP server in your agent's config. It exposes <code>eval</code>, <code>inspect</code>, <code>tx</code>, and <code>export</code>.</p>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-stone-900 dark:text-white">Is Sculta a full Blender replacement?</h3>
+            <p class="mt-1 text-stone-600 dark:text-stone-400">No. Sculta handles headless scripted polyhedral modeling, booleans, previews, and conversion. It has no viewport, rigging, skinning, or animation.</p>
+          </div>
+        </div>
+
+        <h2>The takeaway</h2>
+        <p>Sculta is worth your time if you are handing an agent a 3D task and want a fast, deterministic, watertight result without babysitting Blender. It's a lean test kitchen: you lose the viewport and gain a geometry loop that finishes before your coffee cools.</p>
+
+        <p>Run the flange command above this week, then wire <code>sculta-mcp --root</code> into your coding agent and ask for a five-hole bracket with <code>--critique</code>.</p>
+
+        <p>Links: <a href="https://github.com/wrong-nebula/sculta">wrong-nebula/sculta on GitHub</a>, <a href="https://github.com/wrong-nebula/sculta/blob/main/docs/README.md">docs hub</a>, <a href="https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7">v0.4.7 release notes</a>.</p>
+      ]]></content>
+    <author>
+      <name>Byte Portal</name>
+    </author>
+  </entry>
+</feed>
